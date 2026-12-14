@@ -1,0 +1,2287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Study Ninja Class 9 to 12</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6faf8;
+      --card: #ffffff;
+      --ink: #12211b;
+      --mute: #5d6e66;
+      --acc: #0f7b5f;
+      --acc-dark: #0a5c47;
+      --acc-soft: rgba(15, 123, 95, 0.11);
+      --border: rgba(18, 33, 27, 0.12);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+        --bg: #0e1512;
+        --card: #18221d;
+        --ink: #ecf4f0;
+        --mute: #96a99f;
+        --acc: #29b88d;
+        --acc-dark: #1d9672;
+        --acc-soft: rgba(41, 184, 141, 0.15);
+        --border: rgba(236, 244, 240, 0.13);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    .surface-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 28px -12px rgba(0, 0, 0, 0.12);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--acc), var(--acc-dark));
+      color: #ffffff;
+      box-shadow: 0 8px 20px -6px rgba(15, 123, 95, 0.45);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.05);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(120, 140, 130, 0.35);
+      border-radius: 999px;
+    }
+
+    .msg-content p {
+      margin: 0 0 0.55rem 0;
+    }
+
+    .msg-content p:last-child {
+      margin-bottom: 0;
+    }
+
+    .msg-content ul,
+    .msg-content ol {
+      margin: 0.35rem 0 0.65rem 1.25rem;
+      padding: 0;
+    }
+
+    .msg-content li {
+      margin-bottom: 0.25rem;
+    }
+  </style>
+</head>
+<body class="h-screen w-screen overflow-hidden flex flex-col select-none sm:select-auto">
+
+  <!-- Optional Gemini API key if hosting with a live endpoint/key -->
+  <script>
+    window.VIDYAPEETH_CONFIG = {
+      geminiApiKey: '',
+      geminiModel: 'gemini-2.5-flash',
+      // Google Cloud Console se "OAuth 2.0 Client ID (Web application)" yahan paste karein
+      googleClientId: '577968230739-25g39loa1msan086qm8ul8lmgouea2um.apps.googleusercontent.com'
+    };
+  </script>
+
+  <!-- Reusable SVG Logo Template -->
+  <template id="vidyapeethLogoTemplate">
+    <svg viewBox="0 0 64 64" width="56" height="56" role="img" aria-label="Study Ninja logo" class="shrink-0">
+      <rect width="64" height="64" rx="18" fill="#0f7b5f"/>
+      <path d="M47 24l12-5-6 8 7 6-13-3z" fill="#e63946"/>
+      <circle cx="31" cy="29" r="21" fill="#1f2a44"/>
+      <rect x="15" y="26" width="32" height="13" rx="6.5" fill="#ffd9b8"/>
+      <path d="M19 29l9 3M43 29l-9 3" stroke="#1f2a44" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="24" cy="34" r="2.8" fill="#1f2a44"/><circle cx="38" cy="34" r="2.8" fill="#1f2a44"/>
+      <circle cx="25" cy="33" r="1" fill="#fff"/><circle cx="39" cy="33" r="1" fill="#fff"/>
+      <path d="M11 20q20-8 40 0l-1 6q-19-6-38 0z" fill="#e63946"/>
+      <circle cx="31" cy="19.5" r="4.5" fill="#ffc233"/><path d="M28 18q2-1 3 1q1-2 3-1v4q-2-1-3 1q-1-2-3-1z" fill="#1f2a44"/>
+      <path d="M11 48q10-3 20 3q10-6 20-3v9q-10-3-20 3q-10-6-20-3z" fill="#fff"/>
+      <path d="M31 51v9" stroke="#0f7b5f" stroke-width="1.6"/>
+    </svg>
+  </template>
+
+  <!-- ==================== 1. LOGIN SCREEN ==================== -->
+  <section id="loginScreen" class="fixed inset-0 z-30 flex items-center justify-center p-4 overflow-y-auto bg-[var(--bg)]">
+    <div class="w-full max-w-md mx-auto surface-card rounded-3xl p-6 sm:p-7 space-y-5">
+      <div class="flex flex-col items-center text-center space-y-2">
+        <div class="logo-slot"></div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0f7b5f] dark:text-[#29b88d]">
+          Study Ninja
+        </h1>
+        <p class="text-sm font-bold">Class 9 to 12</p>
+        <p class="text-xs sm:text-sm text-[var(--mute)]">
+          Smart Study Partner • अपकी पढ़ाई का भरोसेमंद साथी
+        </p>
+      </div>
+
+      <form id="loginForm" class="space-y-3.5" novalidate>
+        <div>
+          <label for="loginUsername" class="block text-xs font-semibold mb-1 text-[var(--mute)]">
+            Username
+          </label>
+          <input
+            id="loginUsername"
+            type="text"
+            autocomplete="username"
+            placeholder="Enter username (e.g. ansh_9)"
+            class="w-full rounded-2xl px-4 py-3 text-sm surface-card focus:outline-none focus:ring-2 focus:ring-[#0f7b5f]"
+          />
+        </div>
+
+        <div>
+          <label for="loginContact" class="block text-xs font-semibold mb-1 text-[var(--mute)]">
+            Email ID / Phone Number
+          </label>
+          <input
+            id="loginContact"
+            type="text"
+            autocomplete="email"
+            placeholder="Email ID or Phone Number"
+            class="w-full rounded-2xl px-4 py-3 text-sm surface-card focus:outline-none focus:ring-2 focus:ring-[#0f7b5f]"
+          />
+        </div>
+
+        <div>
+          <label for="loginPassword" class="block text-xs font-semibold mb-1 text-[var(--mute)]">
+            Password
+          </label>
+          <input
+            id="loginPassword"
+            type="password"
+            autocomplete="current-password"
+            placeholder="Enter password (4+ characters)"
+            class="w-full rounded-2xl px-4 py-3 text-sm surface-card focus:outline-none focus:ring-2 focus:ring-[#0f7b5f]"
+          />
+        </div>
+
+        <p id="loginError" role="alert" class="hidden text-xs font-semibold text-red-500 bg-red-500/10 rounded-xl px-3 py-2"></p>
+
+        <button
+          type="submit"
+          id="loginSubmitBtn"
+          class="w-full py-3 rounded-2xl font-bold text-sm btn-primary transition cursor-pointer"
+        >
+          Log in
+        </button>
+      </form>
+
+      <div class="relative flex items-center justify-center py-1">
+        <div class="border-t border-[var(--border)] w-full"></div>
+        <span class="px-3 text-[11px] font-semibold uppercase tracking-wider text-[var(--mute)] bg-[var(--card)]">
+          or
+        </span>
+        <div class="border-t border-[var(--border)] w-full"></div>
+      </div>
+
+      <div class="space-y-2.5">
+        <button
+          type="button"
+          id="continueGoogleBtn"
+          class="w-full py-3 px-4 rounded-2xl font-semibold text-sm surface-card hover:bg-[var(--acc-soft)] flex items-center justify-center gap-2.5 transition cursor-pointer active:scale-[0.99]"
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.5-1.14 2.76-2.4 3.6v3h3.88c2.27-2.09 3.54-5.17 3.54-8.84z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.26v3.09C3.23 21.3 7.31 24 12 24z"/>
+            <path fill="#FBBC05" d="M5.28 14.29c-.24-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.26C.46 8.22 0 10.05 0 12s.46 3.78 1.26 5.38l4.02-3.09z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.23 2.7 1.26 6.62l4.02 3.09c.95-2.85 3.6-4.96 6.72-4.96z"/>
+          </svg>
+          <span>Continue with Google</span>
+        </button>
+
+        <button
+          type="button"
+          id="continueNumberBtn"
+          class="w-full py-3 px-4 rounded-2xl font-semibold text-sm surface-card hover:bg-[var(--acc-soft)] flex items-center justify-center gap-2 transition cursor-pointer active:scale-[0.99]"
+        >
+          <span>📱</span>
+          <span>Continue with Number</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. PHONE NUMBER SCREEN ==================== -->
+  <section id="phoneScreen" class="hidden fixed inset-0 z-30 flex items-center justify-center p-4 overflow-y-auto bg-[var(--bg)]">
+    <div class="w-full max-w-md mx-auto surface-card rounded-3xl p-6 sm:p-7 space-y-5">
+      <div class="flex items-center justify-between">
+        <button
+          type="button"
+          id="backFromPhoneBtn"
+          class="px-3 py-1.5 rounded-full text-xs font-semibold surface-card hover:bg-[var(--acc-soft)] transition cursor-pointer"
+        >
+          ← Back
+        </button>
+        <span class="text-xs font-bold text-[#0f7b5f] dark:text-[#29b88d]">Step 1 of 2 • Phone</span>
+      </div>
+
+      <div class="flex flex-col items-center text-center space-y-2">
+        <div class="logo-slot"></div>
+        <h2 class="text-xl sm:text-2xl font-extrabold">Continue with Number</h2>
+        <p class="text-xs sm:text-sm text-[var(--mute)]">
+          Enter your mobile number to get a verification OTP.
+        </p>
+      </div>
+
+      <form id="phoneForm" class="space-y-4" novalidate>
+        <div>
+          <label for="phoneInput" class="block text-xs font-semibold mb-1.5 text-[var(--mute)]">
+            Mobile Number
+          </label>
+          <div class="flex items-center gap-2">
+            <span class="px-3.5 py-3 rounded-2xl text-sm font-bold surface-card shrink-0">+91</span>
+            <input
+              id="phoneInput"
+              type="tel"
+              inputmode="numeric"
+              maxlength="15"
+              placeholder="Enter 10-digit mobile number"
+              class="w-full rounded-2xl px-4 py-3 text-sm surface-card focus:outline-none focus:ring-2 focus:ring-[#0f7b5f]"
+            />
+          </div>
+        </div>
+
+        <p id="phoneError" role="alert" class="hidden text-xs font-semibold text-red-500 bg-red-500/10 rounded-xl px-3 py-2"></p>
+
+        <button
+          type="submit"
+          class="w-full py-3 rounded-2xl font-bold text-sm btn-primary transition cursor-pointer"
+        >
+          Verify &amp; Continue
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ==================== 3. OTP SCREEN ==================== -->
+  <section id="otpScreen" class="hidden fixed inset-0 z-30 flex items-center justify-center p-4 overflow-y-auto bg-[var(--bg)]">
+    <div class="w-full max-w-md mx-auto surface-card rounded-3xl p-6 sm:p-7 space-y-5">
+      <div class="flex items-center justify-between">
+        <button
+          type="button"
+          id="backFromOtpBtn"
+          class="px-3 py-1.5 rounded-full text-xs font-semibold surface-card hover:bg-[var(--acc-soft)] transition cursor-pointer"
+        >
+          ← Change Number
+        </button>
+        <span class="text-xs font-bold text-[#0f7b5f] dark:text-[#29b88d]">Step 2 of 2 • OTP</span>
+      </div>
+
+      <div class="flex flex-col items-center text-center space-y-2">
+        <div class="logo-slot"></div>
+        <h2 class="text-xl sm:text-2xl font-extrabold">Verify OTP</h2>
+        <p id="otpTargetDisplay" class="text-xs sm:text-sm text-[var(--mute)]"></p>
+        <p id="otpDemoHint" class="text-xs font-bold text-[#0f7b5f] dark:text-[#29b88d] bg-[var(--acc-soft)] px-3 py-1 rounded-full"></p>
+      </div>
+
+      <form id="otpForm" class="space-y-4" novalidate>
+        <div>
+          <label for="otpInput" class="block text-xs font-semibold mb-1.5 text-[var(--mute)]">
+            4-Digit OTP Code
+          </label>
+          <input
+            id="otpInput"
+            type="text"
+            inputmode="numeric"
+            maxlength="6"
+            placeholder="Enter 4-digit OTP"
+            class="w-full rounded-2xl px-4 py-3 text-center text-lg font-extrabold tracking-[0.35em] surface-card focus:outline-none focus:ring-2 focus:ring-[#0f7b5f]"
+          />
+        </div>
+
+        <p id="otpError" role="alert" class="hidden text-xs font-semibold text-red-500 bg-red-500/10 rounded-xl px-3 py-2"></p>
+
+        <button
+          type="submit"
+          class="w-full py-3 rounded-2xl font-bold text-sm btn-primary transition cursor-pointer"
+        >
+          Verify OTP &amp; Start
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ==================== 4. POST-LOGIN PROFILE SETUP SCREEN ==================== -->
+  <section id="profileSetupScreen" class="hidden fixed inset-0 z-20 flex items-center justify-center p-4 overflow-y-auto bg-[var(--bg)]">
+    <div class="w-full max-w-md mx-auto surface-card rounded-3xl p-6 sm:p-7 space-y-5">
+      <div class="flex flex-col items-center text-center space-y-2">
+        <div class="logo-slot"></div>
+        <h2 class="text-xl sm:text-2xl font-extrabold">Complete Your Student Profile</h2>
+        <p class="text-xs sm:text-sm text-[var(--mute)]">
+          अपना नाम और क्लास बताएं ताकि होम स्क्रीन आपके हिसाब से तैयार हो सके।
+        </p>
+      </div>
+
+      <form id="profileSetupForm" class="space-y-4" novalidate>
+        <div>
+          <label for="studentNameInput" class="block text-xs font-semibold mb-1.5 text-[var(--mute)]">
+            Student Name
+          </label>
+          <input
+            id="studentNameInput"
+            type="text"
+            placeholder="Ansh"
+            class="w-full rounded-2xl px-4 py-3 text-sm surface-card focus:outline-none focus:ring-2 focus:ring-[#0f7b5f]"
+          />
+        </div>
+
+        <div>
+          <label for="studentClassInput" class="block text-xs font-semibold mb-1.5 text-[var(--mute)]">
+            Class / Grade
+          </label>
+          <select
+            id="studentClassInput"
+            class="w-full rounded-2xl px-4 py-3 text-sm surface-card focus:outline-none focus:ring-2 focus:ring-[#0f7b5f]"
+          >
+            <option value="">Select your class</option>
+            <option value="Class 6">Class 6</option>
+            <option value="Class 7">Class 7</option>
+            <option value="Class 8">Class 8</option>
+            <option value="Class 9" selected>Class 9</option>
+            <option value="Class 10">Class 10</option>
+            <option value="Class 11">Class 11</option>
+            <option value="Class 12">Class 12</option>
+            <option value="College / Exam Prep">College / Exam Prep</option>
+          </select>
+        </div>
+
+        <p id="profileError" role="alert" class="hidden text-xs font-semibold text-red-500 bg-red-500/10 rounded-xl px-3 py-2"></p>
+
+        <button
+          type="submit"
+          class="w-full py-3 rounded-2xl font-bold text-sm btn-primary transition cursor-pointer"
+        >
+          Continue to Study Ninja
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ==================== 5. MAIN APP SHELL ==================== -->
+  <div id="mainApp" class="hidden flex-1 flex flex-col min-h-0 w-full mx-auto">
+    <!-- Top Header -->
+    <header class="h-14 sm:h-16 px-3 sm:px-5 flex items-center justify-between gap-2 border-b border-[var(--border)] bg-[var(--card)]/90 backdrop-blur shrink-0">
+      <div class="flex items-center gap-2 min-w-0">
+        <button
+          type="button"
+          id="menuBtn"
+          aria-label="Open menu"
+          class="w-10 h-10 rounded-full flex items-center justify-center surface-card hover:bg-[var(--acc-soft)] transition cursor-pointer shrink-0"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h12M4 17h16" />
+          </svg>
+        </button>
+
+        <span class="font-extrabold text-base sm:text-lg tracking-tight text-[#0f7b5f] dark:text-[#29b88d] leading-tight whitespace-nowrap">
+          Study Ninja
+          <span class="block text-[11px] font-semibold text-[var(--mute)]">Class 9 to 12</span>
+        </span>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          type="button"
+          id="getPlusBtn"
+          class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-[var(--acc-soft)] text-[#0f7b5f] dark:text-[#29b88d] hover:bg-[#0f7b5f] hover:text-white transition cursor-pointer"
+        >
+          ✦ Get Plus
+        </button>
+
+        <button
+          type="button"
+          id="newChatBtn"
+          aria-label="New chat"
+          title="New chat"
+          class="w-10 h-10 rounded-full flex items-center justify-center surface-card hover:bg-[var(--acc-soft)] transition cursor-pointer"
+        >
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Chat & Home Canvas -->
+    <main id="chatScrollArea" class="flex-1 overflow-y-auto custom-scroll px-3 sm:px-6 py-4">
+      <div id="chatContainer" class="w-full max-w-3xl mx-auto space-y-4"></div>
+    </main>
+
+    <!-- Bottom Input Bar -->
+    <div class="px-3 sm:px-6 pb-3 pt-1.5 shrink-0">
+      <div class="w-full max-w-3xl mx-auto">
+        <!-- Attached Photo Preview Pill -->
+        <div id="photoPreviewBar" class="hidden mb-2 flex items-center justify-between gap-2 px-3 py-2 rounded-2xl surface-card text-xs">
+          <div class="flex items-center gap-2 min-w-0">
+            <img id="photoPreviewThumb" src="" alt="Attached study photo" class="w-9 h-9 rounded-lg object-cover shrink-0" />
+            <span id="photoPreviewName" class="font-medium truncate">Photo attached</span>
+          </div>
+          <button
+            type="button"
+            id="removePhotoBtn"
+            class="px-2.5 py-1 rounded-full bg-red-500/15 text-red-500 font-bold hover:bg-red-500/25 transition cursor-pointer shrink-0"
+          >
+            Remove
+          </button>
+        </div>
+
+        <form id="composerForm" class="surface-card rounded-3xl p-1.5 sm:p-2 flex items-end gap-1.5 sm:gap-2 focus-within:ring-2 focus-within:ring-[#0f7b5f]">
+          <button
+            type="button"
+            id="attachPhotoBtn"
+            aria-label="Attach photo"
+            title="Attach photo"
+            class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-[var(--acc-soft)] transition cursor-pointer shrink-0"
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+          </button>
+          <input id="photoFileInput" type="file" accept="image/*" class="hidden" />
+
+          <textarea
+            id="questionInput"
+            rows="1"
+            placeholder="Ask anything..."
+            aria-label="Ask anything"
+            class="flex-1 min-w-0 bg-transparent border-0 outline-none resize-none py-2.5 px-1.5 text-sm sm:text-[15px] max-h-32 leading-snug custom-scroll"
+          ></textarea>
+
+          <button type="button" id="micLangBtn" aria-label="Voice language" title="Bolne ki bhasha badlein"
+            class="h-10 px-1.5 text-xs font-bold text-[var(--mute)] cursor-pointer shrink-0">EN</button>
+
+          <button
+            type="button"
+            id="micBtn"
+            aria-label="Voice input"
+            title="Speak question"
+            class="flex w-10 h-10 rounded-full items-center justify-center hover:bg-[var(--acc-soft)] transition cursor-pointer shrink-0"
+          >
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z" />
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3" />
+            </svg>
+          </button>
+
+          <button
+            type="submit"
+            id="sendBtn"
+            aria-label="Send question"
+            class="w-10 h-10 rounded-full flex items-center justify-center btn-primary transition cursor-pointer shrink-0"
+          >
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 19V5M6 11l6-6 6 6" />
+            </svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 6. SIDEBAR DRAWER ==================== -->
+  <div id="sidebarBackdrop" class="hidden fixed inset-0 z-40 bg-black/50 backdrop-blur-[1px]"></div>
+  <aside
+    id="sidebarDrawer"
+    class="hidden fixed top-0 left-0 bottom-0 z-50 w-72 sm:w-80 max-w-[85vw] bg-[var(--card)] border-r border-[var(--border)] p-4 flex flex-col gap-3 shadow-2xl"
+  >
+    <div class="flex items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
+      <div class="flex items-center gap-2">
+        <span class="text-base font-extrabold text-[#0f7b5f] dark:text-[#29b88d]">Study Ninja</span>
+        <span id="sidebarClassBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[var(--acc-soft)] text-[#0f7b5f] dark:text-[#29b88d]"></span>
+      </div>
+      <button
+        type="button"
+        id="closeSidebarBtn"
+        aria-label="Close menu"
+        class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-black/10 dark:hover:bg-white/10 transition cursor-pointer"
+      >
+        ✕
+      </button>
+    </div>
+
+    <input
+      id="historySearchInput"
+      type="text"
+      placeholder="Search past chats..."
+      class="w-full rounded-2xl px-3.5 py-2 text-xs sm:text-sm surface-card focus:outline-none focus:ring-2 focus:ring-[#0f7b5f]"
+    />
+
+    <button
+      type="button"
+      id="drawerNewChatBtn"
+      class="w-full py-2.5 px-3.5 rounded-2xl text-xs sm:text-sm font-bold btn-primary text-left flex items-center gap-2 transition cursor-pointer"
+    >
+      <span>✎</span>
+      <span>New Study Chat</span>
+    </button>
+
+    <div id="chatHistoryList" class="flex-1 overflow-y-auto custom-scroll space-y-1 pr-0.5"></div>
+
+    <div class="pt-2.5 border-t border-[var(--border)] space-y-2">
+      <div class="flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div id="sidebarStudentName" class="text-xs sm:text-sm font-bold truncate">Student</div>
+          <div id="sidebarAuthMeta" class="text-[11px] text-[var(--mute)] truncate"></div>
+        </div>
+        <button
+          type="button"
+          id="editProfileBtn"
+          class="px-2.5 py-1.5 rounded-xl text-xs font-semibold surface-card hover:bg-[var(--acc-soft)] transition cursor-pointer shrink-0"
+        >
+          Edit
+        </button>
+      </div>
+
+      <button
+        type="button"
+        id="logoutBtn"
+        class="w-full py-2 rounded-xl text-xs font-bold text-red-500 bg-red-500/10 hover:bg-red-500/20 transition cursor-pointer"
+      >
+        Log out
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==================== 7. GOOGLE ACCOUNT PICKER MODAL ==================== -->
+  <div id="googlePickerModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/55">
+    <div class="w-full max-w-sm mx-auto surface-card rounded-3xl p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.5-1.14 2.76-2.4 3.6v3h3.88c2.27-2.09 3.54-5.17 3.54-8.84z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.26v3.09C3.23 21.3 7.31 24 12 24z"/>
+            <path fill="#FBBC05" d="M5.28 14.29c-.24-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.26C.46 8.22 0 10.05 0 12s.46 3.78 1.26 5.38l4.02-3.09z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.23 2.7 1.26 6.62l4.02 3.09c.95-2.85 3.6-4.96 6.72-4.96z"/>
+          </svg>
+          <h3 class="text-sm sm:text-base font-bold">Google se sign in karein</h3>
+        </div>
+        <button
+          type="button"
+          id="closeGooglePickerBtn"
+          aria-label="Close Google picker"
+          class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-black/10 dark:hover:bg-white/10 transition cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div id="googleAccountsList" class="space-y-2"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 8. GET PLUS & PAYMENT MODAL ==================== -->
+  <div id="plusModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto bg-black/55">
+    <div class="w-full max-w-md mx-auto surface-card rounded-3xl p-5 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-lg sm:text-xl font-extrabold text-[#0f7b5f] dark:text-[#29b88d]">Study Ninja Plus</h3>
+          <p class="text-xs text-[var(--mute)]">Choose your study pass to continue</p>
+        </div>
+        <button
+          type="button"
+          id="closePlusModalBtn"
+          aria-label="Close Get Plus"
+          class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-black/10 dark:hover:bg-white/10 transition cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Plan Cards: Lite, Pro, Max showing prices directly -->
+      <div id="planCardsContainer" class="space-y-2.5">
+        <button
+          type="button"
+          data-plan="Lite"
+          data-price="₹49"
+          data-period="/ week"
+          class="plan-option w-full p-4 rounded-2xl surface-card hover:border-[#0f7b5f] hover:bg-[var(--acc-soft)] flex items-center justify-between text-left transition cursor-pointer"
+        >
+          <div>
+            <div class="text-sm sm:text-base font-extrabold">Lite</div>
+            <div class="text-xs text-[var(--mute)]">Quick homework doubts &amp; daily notes</div>
+          </div>
+          <div class="text-right">
+            <div class="text-base sm:text-lg font-extrabold text-[#0f7b5f] dark:text-[#29b88d]">₹49</div>
+            <div class="text-[11px] text-[var(--mute)]">/ week</div>
+          </div>
+        </button>
+
+        <button
+          type="button"
+          data-plan="Pro"
+          data-price="₹149"
+          data-period="/ month"
+          class="plan-option w-full p-4 rounded-2xl surface-card hover:border-[#0f7b5f] hover:bg-[var(--acc-soft)] flex items-center justify-between text-left transition cursor-pointer"
+        >
+          <div>
+            <div class="text-sm sm:text-base font-extrabold">Pro</div>
+            <div class="text-xs text-[var(--mute)]">Step-by-step solver, timetables &amp; photo doubts</div>
+          </div>
+          <div class="text-right">
+            <div class="text-base sm:text-lg font-extrabold text-[#0f7b5f] dark:text-[#29b88d]">₹149</div>
+            <div class="text-[11px] text-[var(--mute)]">/ month</div>
+          </div>
+        </button>
+
+        <button
+          type="button"
+          data-plan="Max"
+          data-price="₹499"
+          data-period="/ year"
+          class="plan-option w-full p-4 rounded-2xl surface-card hover:border-[#0f7b5f] hover:bg-[var(--acc-soft)] flex items-center justify-between text-left transition cursor-pointer"
+        >
+          <div>
+            <div class="text-sm sm:text-base font-extrabold">Max</div>
+            <div class="text-xs text-[var(--mute)]">Full year exam prep, practice &amp; priority tutor</div>
+          </div>
+          <div class="text-right">
+            <div class="text-base sm:text-lg font-extrabold text-[#0f7b5f] dark:text-[#29b88d]">₹499</div>
+            <div class="text-[11px] text-[var(--mute)]">/ year</div>
+          </div>
+        </button>
+      </div>
+
+      <!-- Payment Checkout Sheet inside Modal -->
+      <div id="paymentCheckoutBox" class="hidden p-4 rounded-2xl bg-[var(--bg)] border border-[var(--border)] space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <div id="checkoutPlanTitle" class="text-sm font-extrabold"></div>
+            <div id="checkoutPlanAmount" class="text-xs font-bold text-[#0f7b5f] dark:text-[#29b88d]"></div>
+          </div>
+          <button
+            type="button"
+            id="changePlanBtn"
+            class="text-xs font-semibold underline text-[var(--mute)] hover:text-[var(--ink)] cursor-pointer"
+          >
+            Change plan
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button
+            type="button"
+            id="payMethodUpiBtn"
+            class="py-2 px-3 rounded-xl text-xs font-bold bg-[#0f7b5f] text-white transition cursor-pointer"
+          >
+            UPI / QR
+          </button>
+          <button
+            type="button"
+            id="payMethodCardBtn"
+            class="py-2 px-3 rounded-xl text-xs font-bold surface-card transition cursor-pointer"
+          >
+            Debit / Credit Card
+          </button>
+        </div>
+
+        <div id="upiFields">
+          <label for="upiIdInput" class="block text-[11px] font-semibold text-[var(--mute)] mb-1">UPI ID</label>
+          <input
+            id="upiIdInput"
+            type="text"
+            placeholder="ansh@upi"
+            class="w-full rounded-xl px-3 py-2 text-xs sm:text-sm surface-card focus:outline-none focus:ring-2 focus:ring-[#0f7b5f]"
+          />
+        </div>
+
+        <div id="cardFields" class="hidden space-y-2">
+          <div>
+            <label for="cardNumberInput" class="block text-[11px] font-semibold text-[var(--mute)] mb-1">Card Number</label>
+            <input
+              id="cardNumberInput"
+              type="text"
+              inputmode="numeric"
+              placeholder="1234 5678 9012 3456"
+              class="w-full rounded-xl px-3 py-2 text-xs sm:text-sm surface-card focus:outline-none focus:ring-2 focus:ring-[#0f7b5f]"
+            />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <input
+              id="cardExpiryInput"
+              type="text"
+              placeholder="MM/YY"
+              class="w-full rounded-xl px-3 py-2 text-xs sm:text-sm surface-card focus:outline-none focus:ring-2 focus:ring-[#0f7b5f]"
+            />
+            <input
+              id="cardCvvInput"
+              type="password"
+              maxlength="4"
+              placeholder="CVV"
+              class="w-full rounded-xl px-3 py-2 text-xs sm:text-sm surface-card focus:outline-none focus:ring-2 focus:ring-[#0f7b5f]"
+            />
+          </div>
+        </div>
+
+        <p id="paymentError" role="alert" class="hidden text-xs font-semibold text-red-500"></p>
+
+        <button
+          type="button"
+          id="confirmPaymentBtn"
+          class="w-full py-2.5 rounded-2xl text-xs sm:text-sm font-bold btn-primary transition cursor-pointer"
+        >
+          Pay Now
+        </button>
+      </div>
+
+      <div id="paymentSuccessBox" class="hidden p-4 rounded-2xl bg-[var(--acc-soft)] border border-[#0f7b5f]/30 space-y-1.5 text-left">
+        <div id="paymentSuccessTitle" class="text-sm font-extrabold text-[#0f7b5f] dark:text-[#29b88d]"></div>
+        <div id="paymentSuccessDetail" class="text-xs text-[var(--ink)]"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'vidyapeeth_clean_state_v1';
+      const fallbackMemory = {};
+
+      function readStorage() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (raw) return JSON.parse(raw);
+        } catch (_err) {}
+        return fallbackMemory.state || null;
+      }
+
+      function writeStorage(val) {
+        fallbackMemory.state = val;
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(val));
+        } catch (_err) {}
+      }
+
+      const initialState = {
+        auth: null, // { method, username, contact }
+        profile: { name: '', studentClass: '' },
+        chats: [], // [{ id, title, messages: [{ id, role, text, photo }] }]
+        activeChatId: null,
+        subscription: null // { plan, price, period, method, paidAt }
+      };
+
+      let appState = Object.assign({}, initialState, readStorage() || {});
+      // Purane demo Google accounts ka saved login hata dein
+      if (appState.auth && /^(ansh\.kumar\.study|riya\.sharma\.school|kabir\.verma\.prep)@gmail\.com$/.test(appState.auth.contact)) {
+        appState = Object.assign({}, initialState);
+      }
+      if (!appState.profile || typeof appState.profile !== 'object') {
+        appState.profile = { name: '', studentClass: '' };
+      }
+      if (!Array.isArray(appState.chats)) {
+        appState.chats = [];
+      }
+
+      let pendingPhone = '';
+      let generatedOtp = '';
+      let attachedPhoto = null; // { name, dataUrl }
+      let selectedCheckoutPlan = null;
+      let selectedPayMethod = 'UPI';
+      let isBusy = false;
+      let activeUtteranceBtn = null;
+
+      function persist() {
+        writeStorage(appState);
+      }
+
+      function $(id) {
+        return document.getElementById(id);
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatTextToHtml(rawText) {
+        const lines = String(rawText || '').split('\n');
+        let html = '';
+        let inList = false;
+
+        for (let i = 0; i < lines.length; i++) {
+          const line = lines[i].trim();
+          if (!line) {
+            if (inList) {
+              html += '</ul>';
+              inList = false;
+            }
+            continue;
+          }
+
+          const bolded = escapeHtml(line).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+
+          if (/^[-•*]\s+/.test(line)) {
+            if (!inList) {
+              html += '<ul>';
+              inList = true;
+            }
+            html += '<li>' + bolded.replace(/^[-•*]\s+/, '') + '</li>';
+          } else {
+            if (inList) {
+              html += '</ul>';
+              inList = false;
+            }
+            html += '<p>' + bolded + '</p>';
+          }
+        }
+
+        if (inList) html += '</ul>';
+        return html || '<p></p>';
+      }
+
+      // Mount SVG logos cleanly into all placeholders
+      function mountLogos() {
+        const tpl = $('vidyapeethLogoTemplate');
+        if (!tpl || !tpl.content) return;
+        const slots = document.querySelectorAll('.logo-slot');
+        slots.forEach(function (slot) {
+          slot.innerHTML = '';
+          slot.appendChild(tpl.content.cloneNode(true));
+        });
+      }
+
+      function stopVoice() {
+        try {
+          if (window.speechSynthesis) {
+            window.speechSynthesis.cancel();
+          }
+        } catch (_err) {}
+        if (activeUtteranceBtn) {
+          activeUtteranceBtn.textContent = '🔊 Listen';
+          activeUtteranceBtn = null;
+        }
+      }
+
+      function playGentleBeepFallback() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(660, ctx.currentTime);
+          gain.gain.setValueAtTime(0.03, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.16);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.17);
+        } catch (_err) {}
+      }
+
+      function handleListenClick(plainText, btn) {
+        if (!plainText) return;
+
+        if (activeUtteranceBtn === btn) {
+          stopVoice();
+          return;
+        }
+
+        stopVoice();
+
+        const clean = String(plainText).replace(/\*\*/g, '').trim();
+        const hasSpeech = typeof window.speechSynthesis !== 'undefined' && typeof window.SpeechSynthesisUtterance !== 'undefined';
+
+        if (!hasSpeech) {
+          playGentleBeepFallback();
+          btn.textContent = '🔊 Played';
+          setTimeout(function () {
+            if (btn.textContent === '🔊 Played') btn.textContent = '🔊 Listen';
+          }, 1200);
+          return;
+        }
+
+        try {
+          if (window.speechSynthesis.paused) {
+            window.speechSynthesis.resume();
+          }
+
+          const utter = new window.SpeechSynthesisUtterance(clean);
+          const isHindi = /[\u0900-\u097F]/.test(clean);
+          utter.lang = isHindi ? 'hi-IN' : 'en-IN';
+          utter.rate = 1;
+          utter.pitch = 1;
+
+          const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+          if (Array.isArray(voices) && voices.length > 0) {
+            const picked = voices.find(function (v) {
+              const lang = (v.lang || '').toLowerCase();
+              return isHindi ? lang.includes('hi') : lang.includes('en');
+            });
+            if (picked) utter.voice = picked;
+          }
+
+          btn.textContent = '⏹ Stop';
+          activeUtteranceBtn = btn;
+
+          utter.onend = function () {
+            if (activeUtteranceBtn === btn) {
+              btn.textContent = '🔊 Listen';
+              activeUtteranceBtn = null;
+            }
+          };
+
+          utter.onerror = function () {
+            playGentleBeepFallback();
+            if (activeUtteranceBtn === btn) {
+              btn.textContent = '🔊 Listen';
+              activeUtteranceBtn = null;
+            }
+          };
+
+          window.speechSynthesis.speak(utter);
+
+          // Safety fallback if a browser blocks speechSynthesis silently
+          setTimeout(function () {
+            if (activeUtteranceBtn === btn && !window.speechSynthesis.speaking) {
+              playGentleBeepFallback();
+              btn.textContent = '🔊 Listen';
+              activeUtteranceBtn = null;
+            }
+          }, 900);
+        } catch (_err) {
+          playGentleBeepFallback();
+          btn.textContent = '🔊 Listen';
+          activeUtteranceBtn = null;
+        }
+      }
+
+      function handleCopyClick(plainText, btn) {
+        const textToCopy = String(plainText || '');
+        const markCopied = function () {
+          const prev = btn.textContent;
+          btn.textContent = '✓ Copied';
+          setTimeout(function () {
+            btn.textContent = prev || '📋 Copy';
+          }, 1400);
+        };
+
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(textToCopy).then(markCopied).catch(function () {
+            fallbackExecCopy(textToCopy);
+            markCopied();
+          });
+        } else {
+          fallbackExecCopy(textToCopy);
+          markCopied();
+        }
+      }
+
+      function fallbackExecCopy(str) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = str;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        } catch (_err) {}
+      }
+
+      // Screen Router
+      function showScreen(screenName) {
+        stopVoice();
+        const screens = {
+          login: $('loginScreen'),
+          phone: $('phoneScreen'),
+          otp: $('otpScreen'),
+          profile: $('profileSetupScreen'),
+          app: $('mainApp')
+        };
+
+        Object.keys(screens).forEach(function (key) {
+          const el = screens[key];
+          if (!el) return;
+          if (key === screenName) {
+            el.classList.remove('hidden');
+          } else {
+            el.classList.add('hidden');
+          }
+        });
+      }
+
+      function closeSidebar() {
+        const drawer = $('sidebarDrawer');
+        const backdrop = $('sidebarBackdrop');
+        if (drawer) drawer.classList.add('hidden');
+        if (backdrop) backdrop.classList.add('hidden');
+      }
+
+      function openSidebar() {
+        renderHistoryList();
+        syncSidebarUserInfo();
+        const drawer = $('sidebarDrawer');
+        const backdrop = $('sidebarBackdrop');
+        if (drawer) drawer.classList.remove('hidden');
+        if (backdrop) backdrop.classList.remove('hidden');
+      }
+
+      function syncSidebarUserInfo() {
+        const nameEl = $('sidebarStudentName');
+        const classBadge = $('sidebarClassBadge');
+        const metaEl = $('sidebarAuthMeta');
+
+        const displayName = (appState.profile && appState.profile.name) || (appState.auth && appState.auth.username) || 'Student';
+        const displayClass = (appState.profile && appState.profile.studentClass) || 'Class 9';
+
+        if (nameEl) nameEl.textContent = displayName;
+        if (classBadge) classBadge.textContent = displayClass;
+        if (metaEl) {
+          const subText = appState.subscription ? ' • Plus: ' + appState.subscription.plan : '';
+          metaEl.textContent = ((appState.auth && appState.auth.contact) || '') + subText;
+        }
+      }
+
+      function enterAuthenticatedFlow(authInfo) {
+        // Har account ka naam, class, chats aur plan alag rakhein
+        const key = String(authInfo.contact || '').toLowerCase();
+        if (appState.owner && appState.owner !== key) {
+          appState.accounts = appState.accounts || {};
+          appState.accounts[appState.owner] = { profile: appState.profile, chats: appState.chats, subscription: appState.subscription };
+          const saved = appState.accounts[key] || {};
+          appState.profile = saved.profile || { name: '', studentClass: '' };
+          appState.chats = saved.chats || [];
+          appState.subscription = saved.subscription || null;
+          appState.activeChatId = null;
+        }
+        appState.owner = key;
+        appState.auth = authInfo;
+        if (!appState.profile.name && authInfo.username && authInfo.username !== 'Student') {
+          appState.profile.name = authInfo.username;
+        }
+        persist();
+
+        if (!appState.profile.name || !appState.profile.studentClass) {
+          const nameInput = $('studentNameInput');
+          const classSelect = $('studentClassInput');
+          if (nameInput) nameInput.value = appState.profile.name || '';
+          if (classSelect) classSelect.value = appState.profile.studentClass || 'Class 9';
+          showScreen('profile');
+        } else {
+          showScreen('app');
+          renderChatView();
+        }
+      }
+
+      // Login Handlers
+      const loginForm = $('loginForm');
+      if (loginForm) {
+        loginForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const uInput = $('loginUsername');
+          const cInput = $('loginContact');
+          const pInput = $('loginPassword');
+          const errEl = $('loginError');
+
+          const username = uInput ? uInput.value.trim() : '';
+          const contact = cInput ? cInput.value.trim() : '';
+          const pass = pInput ? pInput.value.trim() : '';
+
+          if (!username || !contact || pass.length < 4) {
+            if (errEl) {
+              errEl.textContent = 'Please enter Username, Email ID / Phone Number, and Password (4+ chars).';
+              errEl.classList.remove('hidden');
+            }
+            return;
+          }
+
+          if (errEl) errEl.classList.add('hidden');
+          enterAuthenticatedFlow({
+            method: 'Credentials',
+            username: username,
+            contact: contact
+          });
+        });
+      }
+
+      // Real Google Sign-In (Google Identity Services)
+      const googleClientId = (window.VIDYAPEETH_CONFIG || {}).googleClientId;
+      let googleReady = false;
+
+      function onGoogleCredential(response) {
+        try {
+          const b64 = response.credential.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+          const bytes = Uint8Array.from(atob(b64), function (c) { return c.charCodeAt(0); });
+          const user = JSON.parse(new TextDecoder().decode(bytes));
+          $('googlePickerModal').classList.add('hidden');
+          enterAuthenticatedFlow({ method: 'Google', username: user.name, contact: user.email });
+        } catch (_e) {
+          showNotice('Google login poora nahin hua. Dobara try karein.');
+        }
+      }
+
+      function renderGoogleButton() {
+        const box = $('googleAccountsList');
+        if (!googleReady) {
+          window.google.accounts.id.initialize({ client_id: googleClientId, callback: onGoogleCredential, auto_select: false });
+          googleReady = true;
+        }
+        box.innerHTML = '';
+        window.google.accounts.id.renderButton(box, { theme: 'outline', size: 'large', text: 'continue_with', width: 280 });
+      }
+
+      const continueGoogleBtn = $('continueGoogleBtn');
+      if (continueGoogleBtn) {
+        continueGoogleBtn.addEventListener('click', function () {
+          if (!googleClientId) {
+            showNotice('Google login abhi setup nahin hai: googleClientId khali hai.');
+            return;
+          }
+          if (location.protocol === 'file:') {
+            showNotice('Google login file se nahin chalta. App ko website par host karein.');
+            return;
+          }
+          $('googlePickerModal').classList.remove('hidden');
+          if (window.google && window.google.accounts) { renderGoogleButton(); return; }
+          $('googleAccountsList').textContent = 'Google load ho raha hai...';
+          const sc = document.createElement('script');
+          sc.src = 'https://accounts.google.com/gsi/client';
+          sc.onload = renderGoogleButton;
+          sc.onerror = function () { sc.remove(); $('googleAccountsList').textContent = 'Google load nahin hua. Internet check karein.'; };
+          document.head.appendChild(sc);
+        });
+      }
+
+      const closeGooglePickerBtn = $('closeGooglePickerBtn');
+      if (closeGooglePickerBtn) {
+        closeGooglePickerBtn.addEventListener('click', function () {
+          $('googlePickerModal').classList.add('hidden');
+        });
+      }
+
+      // Phone -> OTP Screen Navigation
+      const continueNumberBtn = $('continueNumberBtn');
+      if (continueNumberBtn) {
+        continueNumberBtn.addEventListener('click', function () {
+          const pErr = $('phoneError');
+          if (pErr) pErr.classList.add('hidden');
+          showScreen('phone');
+        });
+      }
+
+      const backFromPhoneBtn = $('backFromPhoneBtn');
+      if (backFromPhoneBtn) {
+        backFromPhoneBtn.addEventListener('click', function () {
+          showScreen('login');
+        });
+      }
+
+      const phoneForm = $('phoneForm');
+      if (phoneForm) {
+        phoneForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const pInput = $('phoneInput');
+          const pErr = $('phoneError');
+          const digits = pInput ? pInput.value.replace(/\D/g, '') : '';
+
+          if (digits.length < 10) {
+            if (pErr) {
+              pErr.textContent = 'Please enter a valid 10-digit mobile number.';
+              pErr.classList.remove('hidden');
+            }
+            return;
+          }
+
+          if (pErr) pErr.classList.add('hidden');
+          pendingPhone = '+91 ' + digits.slice(-10);
+          generatedOtp = String(Math.floor(1000 + Math.random() * 9000));
+
+          const targetEl = $('otpTargetDisplay');
+          const hintEl = $('otpDemoHint');
+          const otpInput = $('otpInput');
+          const otpErr = $('otpError');
+
+          if (targetEl) targetEl.textContent = 'OTP sent to ' + pendingPhone;
+          if (hintEl) hintEl.textContent = 'Demo OTP: ' + generatedOtp;
+          if (otpInput) otpInput.value = generatedOtp;
+          if (otpErr) otpErr.classList.add('hidden');
+
+          showScreen('otp');
+        });
+      }
+
+      const backFromOtpBtn = $('backFromOtpBtn');
+      if (backFromOtpBtn) {
+        backFromOtpBtn.addEventListener('click', function () {
+          showScreen('phone');
+        });
+      }
+
+      const otpForm = $('otpForm');
+      if (otpForm) {
+        otpForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const otpInput = $('otpInput');
+          const otpErr = $('otpError');
+          const code = otpInput ? otpInput.value.trim() : '';
+
+          if (code.length < 4 || (generatedOtp && code !== generatedOtp)) {
+            if (otpErr) {
+              otpErr.textContent = 'Please enter the 4-digit OTP (' + generatedOtp + ').';
+              otpErr.classList.remove('hidden');
+            }
+            return;
+          }
+
+          if (otpErr) otpErr.classList.add('hidden');
+          enterAuthenticatedFlow({
+            method: 'Phone OTP',
+            username: 'Student',
+            contact: pendingPhone
+          });
+        });
+      }
+
+      // Post-Login Profile Setup
+      const profileSetupForm = $('profileSetupForm');
+      if (profileSetupForm) {
+        profileSetupForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const nameInput = $('studentNameInput');
+          const classSelect = $('studentClassInput');
+          const pErr = $('profileError');
+
+          const nameVal = nameInput ? nameInput.value.trim() : '';
+          const classVal = classSelect ? classSelect.value.trim() : '';
+
+          if (!nameVal) {
+            if (pErr) {
+              pErr.textContent = 'Please enter your name (e.g. Ansh).';
+              pErr.classList.remove('hidden');
+            }
+            return;
+          }
+
+          if (!classVal) {
+            if (pErr) {
+              pErr.textContent = 'Please select your class.';
+              pErr.classList.remove('hidden');
+            }
+            return;
+          }
+
+          if (pErr) pErr.classList.add('hidden');
+          appState.profile = { name: nameVal, studentClass: classVal };
+          persist();
+          showScreen('app');
+          renderChatView();
+        });
+      }
+
+      // Time-of-Day Realistic Scenic Banner (NO starter question cards)
+      function getTimeBannerConfig() {
+        const hr = new Date().getHours();
+        if (hr >= 5 && hr < 12) {
+          return {
+            greeting: 'Good morning',
+            skyTop: '#8fd3fe',
+            skyBottom: '#ffe3ec',
+            orbColor: '#ffb703',
+            orbX: 60,
+            orbY: 44,
+            isNight: false,
+            hillBack: '#68b684',
+            hillFront: '#2d8a5e'
+          };
+        }
+        if (hr >= 12 && hr < 14) {
+          return {
+            greeting: 'Good noon',
+            skyTop: '#7fb8ee',
+            skyBottom: '#ffe6b0',
+            orbColor: '#ffc233',
+            orbX: 180,
+            orbY: 40,
+            isNight: false,
+            hillBack: '#52b788',
+            hillFront: '#1b7f5c'
+          };
+        }
+        if (hr >= 14 && hr < 17) {
+          return {
+            greeting: 'Good afternoon',
+            skyTop: '#7a86c8',
+            skyBottom: '#ffb26b',
+            orbColor: '#ff8a1f',
+            orbX: 235,
+            orbY: 62,
+            isNight: false,
+            hillBack: '#57a773',
+            hillFront: '#247a52'
+          };
+        }
+        if (hr >= 17 && hr < 21) {
+          return {
+            greeting: 'Good evening',
+            skyTop: '#1f2250',
+            skyBottom: '#e0607e',
+            orbColor: '#ff5a2a',
+            orbX: 245,
+            orbY: 80,
+            isNight: false,
+            hillBack: '#3c5a6e',
+            hillFront: '#1f3b4d'
+          };
+        }
+        return {
+          greeting: 'Good night',
+          skyTop: '#0b132b',
+          skyBottom: '#1c2541',
+          orbColor: '#fefae0',
+          orbX: 245,
+          orbY: 34,
+          isNight: true,
+          hillBack: '#162938',
+          hillFront: '#0d1b26'
+        };
+      }
+
+      function renderHomeWelcome(container) {
+        const cfg = getTimeBannerConfig();
+        const studentName = (appState.profile && appState.profile.name) || 'Ansh';
+        const studentClass = (appState.profile && appState.profile.studentClass) || 'Class 9';
+        const gradId = 'skyGrad_' + Math.floor(Math.random() * 100000);
+
+        const wrapper = document.createElement('div');
+        wrapper.className = 'min-h-[62vh] flex flex-col items-center justify-center text-center px-2 py-4';
+
+        const card = document.createElement('div');
+        card.className = 'w-full max-w-lg surface-card rounded-3xl overflow-hidden';
+
+        const starsSvg = cfg.isNight
+          ? '<circle cx="48" cy="24" r="1.6" fill="#fff"/><circle cx="92" cy="16" r="1.2" fill="#fff"/><circle cx="145" cy="30" r="1.8" fill="#fff"/><circle cx="195" cy="20" r="1.2" fill="#fff"/><circle cx="72" cy="44" r="1.3" fill="#fff"/>'
+          : '<ellipse cx="75" cy="30" rx="22" ry="7" fill="#ffffff" opacity="0.72"/><ellipse cx="148" cy="24" rx="18" ry="6" fill="#ffffff" opacity="0.65"/>';
+
+        const moonCutout = cfg.isNight
+          ? '<circle cx="' + (cfg.orbX + 7) + '" cy="' + (cfg.orbY - 3) + '" r="13" fill="#131c36"/>'
+          : '';
+
+        // Subah ke liye phool
+        let flowers = '';
+        if (cfg.greeting === 'Good morning') {
+          [[22,98,'#ff6fa5'],[55,105,'#ffd23f'],[92,96,'#ffffff'],[130,104,'#ff8c42'],[170,100,'#c77dff'],[210,106,'#ff6fa5'],[250,97,'#ffd23f'],[295,103,'#ffffff']].forEach(function (f) {
+            const x = f[0], y = f[1];
+            flowers += '<path d="M' + x + ' ' + y + 'v9" stroke="#14532d" stroke-width="1.5"/><g fill="' + f[2] + '">';
+            [[0,-4],[4,-1],[2.5,3.5],[-2.5,3.5],[-4,-1]].forEach(function (d) {
+              flowers += '<circle cx="' + (x + d[0]) + '" cy="' + (y + d[1]) + '" r="3"/>';
+            });
+            flowers += '</g><circle cx="' + x + '" cy="' + y + '" r="2.2" fill="#f59e0b"/>';
+          });
+        }
+
+        card.innerHTML =
+          '<svg viewBox="0 0 320 112" class="w-full h-28 sm:h-32 block" aria-hidden="true">' +
+          '<defs><linearGradient id="' + gradId + '" x1="0%" y1="0%" x2="0%" y2="100%">' +
+          '<stop offset="0%" stop-color="' + cfg.skyTop + '"/>' +
+          '<stop offset="100%" stop-color="' + cfg.skyBottom + '"/>' +
+          '</linearGradient></defs>' +
+          '<rect width="320" height="112" fill="url(#' + gradId + ')"/>' +
+          starsSvg +
+          '<circle cx="' + cfg.orbX + '" cy="' + cfg.orbY + '" r="15" fill="' + cfg.orbColor + '"/>' +
+          moonCutout +
+          '<path d="M0 84 Q75 56 165 82 T320 74 L320 112 L0 112 Z" fill="' + cfg.hillBack + '"/>' +
+          '<path d="M0 94 Q90 70 185 92 T320 86 L320 112 L0 112 Z" fill="' + cfg.hillFront + '"/>' +
+          flowers +
+          '</svg>';
+
+        const body = document.createElement('div');
+        body.className = 'p-5 sm:p-6 flex flex-col items-center space-y-2.5';
+
+        const logoWrap = document.createElement('div');
+        const tpl = $('vidyapeethLogoTemplate');
+        if (tpl && tpl.content) {
+          logoWrap.appendChild(tpl.content.cloneNode(true));
+        }
+
+        const heading = document.createElement('h2');
+        heading.className = 'text-xl sm:text-2xl font-extrabold tracking-tight';
+        heading.textContent = cfg.greeting + ', ' + studentName + '!';
+
+        const badge = document.createElement('span');
+        badge.className = 'inline-block px-3 py-1 rounded-full text-xs font-bold bg-[var(--acc-soft)] text-[#0f7b5f] dark:text-[#29b88d]';
+        badge.textContent = studentClass + ' • Study Ninja';
+
+        body.append(logoWrap, heading, badge);
+        card.appendChild(body);
+        wrapper.appendChild(card);
+        container.appendChild(wrapper);
+      }
+
+      // Render Active Chat or Home Screen
+      function getActiveChat() {
+        if (!appState.activeChatId) return null;
+        return appState.chats.find(function (c) { return c.id === appState.activeChatId; }) || null;
+      }
+
+      function renderChatView() {
+        syncSidebarUserInfo();
+        const container = $('chatContainer');
+        if (!container) return;
+        container.innerHTML = '';
+
+        const chat = getActiveChat();
+        if (!chat || !Array.isArray(chat.messages) || chat.messages.length === 0) {
+          renderHomeWelcome(container);
+          return;
+        }
+
+        chat.messages.forEach(function (msg) {
+          const row = document.createElement('div');
+          const isUser = msg.role === 'user';
+          row.className = 'flex ' + (isUser ? 'justify-end' : 'justify-start');
+
+          const bubble = document.createElement('div');
+          if (isUser) {
+            bubble.className = 'max-w-[85%] sm:max-w-[75%] rounded-3xl rounded-br-md px-4 py-3 btn-primary text-sm sm:text-[15px] space-y-2';
+            if (msg.photo) {
+              const img = document.createElement('img');
+              img.src = msg.photo;
+              img.alt = 'Uploaded question photo';
+              img.className = 'max-h-48 rounded-2xl object-contain bg-black/15';
+              bubble.appendChild(img);
+            }
+            const textDiv = document.createElement('div');
+            textDiv.className = 'whitespace-pre-wrap break-words';
+            textDiv.textContent = msg.text;
+            bubble.appendChild(textDiv);
+          } else {
+            bubble.className = 'w-full max-w-[95%] sm:max-w-[88%] rounded-3xl rounded-bl-md p-4 surface-card';
+
+            // Top bar placed ABOVE the AI answer text
+            const topBar = document.createElement('div');
+            topBar.className = 'flex flex-wrap items-center gap-1.5 mb-2.5 pb-2 border-b border-[var(--border)]';
+
+            const listenBtn = document.createElement('button');
+            listenBtn.type = 'button';
+            listenBtn.textContent = '🔊 Listen';
+            listenBtn.className = 'px-2.5 py-1 rounded-full text-xs font-semibold surface-card hover:bg-[var(--acc-soft)] transition cursor-pointer';
+            listenBtn.addEventListener('click', function () {
+              handleListenClick(msg.text, listenBtn);
+            });
+
+            const copyBtn = document.createElement('button');
+            copyBtn.type = 'button';
+            copyBtn.textContent = '📋 Copy';
+            copyBtn.className = 'px-2.5 py-1 rounded-full text-xs font-semibold surface-card hover:bg-[var(--acc-soft)] transition cursor-pointer';
+            copyBtn.addEventListener('click', function () {
+              handleCopyClick(msg.text, copyBtn);
+            });
+
+            const goodBtn = document.createElement('button');
+            goodBtn.type = 'button';
+            goodBtn.textContent = '👍 Good';
+            goodBtn.className = 'px-2.5 py-1 rounded-full text-xs font-semibold surface-card hover:bg-[var(--acc-soft)] transition cursor-pointer';
+
+            const badBtn = document.createElement('button');
+            badBtn.type = 'button';
+            badBtn.textContent = '👎 Bad';
+            badBtn.className = 'px-2.5 py-1 rounded-full text-xs font-semibold surface-card hover:bg-red-500/10 hover:text-red-500 transition cursor-pointer';
+
+            topBar.append(listenBtn, copyBtn, goodBtn, badBtn);
+            bubble.appendChild(topBar);
+
+            // Feedback panel ABOVE the answer text
+            const fbPanel = document.createElement('div');
+            fbPanel.className = 'hidden mb-3 p-3 rounded-2xl bg-[var(--bg)] border border-[var(--border)] space-y-2';
+
+            const fbPrompt = document.createElement('div');
+            fbPrompt.className = 'text-xs font-bold text-[var(--mute)]';
+
+            const chipsBox = document.createElement('div');
+            chipsBox.className = 'flex flex-wrap gap-1.5';
+
+            const otherBox = document.createElement('div');
+            otherBox.className = 'hidden flex items-center gap-1.5 pt-1';
+
+            const otherInput = document.createElement('input');
+            otherInput.type = 'text';
+            otherInput.className = 'flex-1 min-w-0 rounded-xl px-3 py-1.5 text-xs surface-card focus:outline-none focus:ring-2 focus:ring-[#0f7b5f]';
+
+            const otherSendBtn = document.createElement('button');
+            otherSendBtn.type = 'button';
+            otherSendBtn.textContent = 'Submit';
+            otherSendBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold btn-primary transition cursor-pointer shrink-0';
+
+            const fbConfirm = document.createElement('div');
+            fbConfirm.className = 'hidden text-xs font-semibold text-[#0f7b5f] dark:text-[#29b88d]';
+
+            otherBox.append(otherInput, otherSendBtn);
+            fbPanel.append(fbPrompt, chipsBox, otherBox, fbConfirm);
+            bubble.appendChild(fbPanel);
+
+            const openFeedback = function (mode) {
+              fbPanel.classList.remove('hidden');
+              fbConfirm.classList.add('hidden');
+              otherBox.classList.add('hidden');
+              otherInput.value = '';
+              chipsBox.innerHTML = '';
+
+              const isGood = mode === 'good';
+              fbPrompt.textContent = isGood
+                ? 'What was good about this answer?'
+                : 'What went wrong with this answer?';
+
+              const options = isGood
+                ? ['Clear & easy to grasp', 'Accurate answer', 'Helpful step-by-step', 'Great for exam prep']
+                : ['Incorrect or incomplete', 'Too hard to understand', 'Missed my question', 'Formatting / language issue'];
+
+              options.forEach(function (optText) {
+                const chip = document.createElement('button');
+                chip.type = 'button';
+                chip.textContent = optText;
+                chip.className = 'px-2.5 py-1 rounded-full text-xs font-medium surface-card hover:bg-[var(--acc-soft)] transition cursor-pointer';
+                chip.addEventListener('click', function () {
+                  fbConfirm.textContent = '✓ Feedback recorded: ' + optText;
+                  fbConfirm.classList.remove('hidden');
+                });
+                chipsBox.appendChild(chip);
+              });
+
+              const otherBtn = document.createElement('button');
+              otherBtn.type = 'button';
+              otherBtn.textContent = '+ Other';
+              otherBtn.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-[var(--acc-soft)] text-[#0f7b5f] dark:text-[#29b88d] transition cursor-pointer';
+              otherBtn.addEventListener('click', function () {
+                otherBox.classList.remove('hidden');
+                otherInput.placeholder = isGood
+                  ? 'Write what you liked in this response...'
+                  : 'Write what went wrong in this response...';
+                otherInput.focus();
+              });
+              chipsBox.appendChild(otherBtn);
+
+              otherSendBtn.onclick = function () {
+                const val = otherInput.value.trim();
+                if (!val) {
+                  otherInput.focus();
+                  return;
+                }
+                otherBox.classList.add('hidden');
+                fbConfirm.textContent = '✓ Feedback saved: ' + val;
+                fbConfirm.classList.remove('hidden');
+              };
+            };
+
+            goodBtn.addEventListener('click', function () {
+              goodBtn.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-[#0f7b5f] text-white transition cursor-pointer';
+              badBtn.className = 'px-2.5 py-1 rounded-full text-xs font-semibold surface-card hover:bg-red-500/10 hover:text-red-500 transition cursor-pointer';
+              openFeedback('good');
+            });
+
+            badBtn.addEventListener('click', function () {
+              badBtn.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-red-600 text-white transition cursor-pointer';
+              goodBtn.className = 'px-2.5 py-1 rounded-full text-xs font-semibold surface-card hover:bg-[var(--acc-soft)] transition cursor-pointer';
+              openFeedback('bad');
+            });
+
+            // Answer text below top controls & feedback panel
+            const contentDiv = document.createElement('div');
+            contentDiv.className = 'msg-content text-sm sm:text-[15px] leading-relaxed';
+            contentDiv.innerHTML = formatTextToHtml(msg.text);
+            bubble.appendChild(contentDiv);
+          }
+
+          row.appendChild(bubble);
+          container.appendChild(row);
+        });
+
+        const scrollArea = $('chatScrollArea');
+        if (scrollArea) {
+          scrollArea.scrollTop = scrollArea.scrollHeight;
+        }
+      }
+
+      // Smart Built-in Study Tutor Engine (Handles Timetables, Math, Science, Hindi/English)
+      function generateLocalTutorReply(questionText, hasPhoto) {
+        const q = String(questionText || '').trim();
+        const lower = q.toLowerCase();
+        const studentName = (appState.profile && appState.profile.name) || 'Ansh';
+        const studentClass = (appState.profile && appState.profile.studentClass) || 'Class 9';
+        const isHindi = /[\u0900-\u097F]/.test(q) || lower.includes('hindi') || lower.includes('samjhao') || lower.includes('batao');
+
+        if (hasPhoto && !q) {
+          return isHindi
+            ? studentName + ', मैंने आपकी फोटो देख ली है। कृपया सवाल का टेक्स्ट या टॉपिक भी लिख दें ताकि मैं स्टेप-बाय-स्टेप सही हल दे सकूँ।'
+            : studentName + ', I received your photo! Please type the question text or chapter name as well so I can solve it step by step.';
+        }
+
+        if (lower.includes('timetable') || lower.includes('time table') || lower.includes('routine') || lower.includes('schedule') || lower.includes('टाइम टेबल')) {
+          const classLabel = lower.includes('9') || lower.includes('ninth') ? 'Class 9' : studentClass;
+          if (isHindi) {
+            return (
+              '**' + studentName + ', यह ' + classLabel + ' के लिए एक संतुलित स्टडी टाइम टेबल है:**\n' +
+              '- **6:00 AM – 6:45 AM:** उठना, फ्रेश होना और हल्का रिवीजन\n' +
+              '- **7:00 AM – 8:30 AM:** Mathematics (प्रैक्टिस के साथ)\n' +
+              '- **8:30 AM – 9:30 AM:** नाश्ता और स्कूल/कोचिंग की तैयारी\n' +
+              '- **4:30 PM – 6:00 PM:** Science (Physics / Chemistry / Biology)\n' +
+              '- **6:30 PM – 7:30 PM:** English / Hindi / Social Science\n' +
+              '- **8:30 PM – 9:15 PM:** दिन भर पढ़े हुए टॉपिक्स का शॉर्ट रिवीजन'
+            );
+          }
+          return (
+            '**Here is a practical daily study timetable for ' + studentName + ' (' + classLabel + '):**\n' +
+            '- **6:00 AM – 6:45 AM:** Wake up, refresh, and review formulas or key notes\n' +
+            '- **7:00 AM – 8:30 AM:** Mathematics (focus on solving practice problems)\n' +
+            '- **8:30 AM – 9:30 AM:** Breakfast and school/morning prep\n' +
+            '- **4:30 PM – 6:00 PM:** Science (concepts + diagrams + numericals)\n' +
+            '- **6:30 PM – 7:30 PM:** Languages & Social Science (reading and short answers)\n' +
+            '- **8:30 PM – 9:15 PM:** Quick revision of the day and pack bag for tomorrow'
+          );
+        }
+
+        // Basic arithmetic check if user types e.g. 25 * 14 or 144 / 12
+        const mathMatch = q.match(/(-?\d+(?:\.\d+)?)\s*([+\-*/x×÷])\s*(-?\d+(?:\.\d+)?)/i);
+        if (mathMatch) {
+          const a = parseFloat(mathMatch[1]);
+          const op = mathMatch[2];
+          const b = parseFloat(mathMatch[3]);
+          let ans = null;
+          if (op === '+') ans = a + b;
+          else if (op === '-') ans = a - b;
+          else if (op === '*' || op.toLowerCase() === 'x' || op === '×') ans = a * b;
+          else if (op === '/' || op === '÷') ans = b !== 0 ? a / b : 'Undefined (division by zero)';
+
+          if (ans !== null) {
+            return (
+              '**Step-by-Step Solution:**\n' +
+              '- Expression: ' + a + ' ' + op + ' ' + b + '\n' +
+              '- Calculate carefully: **' + ans + '**'
+            );
+          }
+        }
+
+        if (isHindi) {
+          return (
+            '**नमस्ते ' + studentName + ' (' + studentClass + '):**\n' +
+            '- आपने पूछा: "' + q + '"\n' +
+            '- मुख्य बिंदु: इस विषय को छोटे-छोटे हिस्सों में बाँटकर रोज़ 20–30 मिनट प्रैक्टिस करें।\n' +
+            '- अगला कदम: यदि आप किसी खास चैप्टर, फॉर्मूला या सवाल का हल चाहते हैं, तो पूछें।'
+          );
+        }
+
+        return (
+          '**Study Guide for ' + studentName + ' (' + studentClass + '):**\n' +
+          '- Question: "' + q + '"\n' +
+          '- Key idea: Break the concept into small steps, understand the rule or definition first, and practice 2–3 examples.\n' +
+          '- Tip: Tell me if you want a **step-by-step solution**, **short notes**, or **practice questions** on this topic.'
+        );
+      }
+
+      async function fetchAiResponse(promptText, photoObj) {
+        const cfg = window.VIDYAPEETH_CONFIG || {};
+        if (cfg.geminiApiKey && typeof fetch === 'function') {
+          try {
+            const url =
+              'https://generativelanguage.googleapis.com/v1beta/models/' +
+              encodeURIComponent(cfg.geminiModel || 'gemini-2.5-flash') +
+              ':generateContent?key=' +
+              encodeURIComponent(cfg.geminiApiKey);
+
+            const parts = [{ text: promptText }];
+            if (photoObj && photoObj.dataUrl && photoObj.dataUrl.indexOf(',') > -1) {
+              const split = photoObj.dataUrl.split(',');
+              const mimeMatch = split[0].match(/data:(.*?);base64/);
+              parts.push({
+                inlineData: {
+                  mimeType: (mimeMatch && mimeMatch[1]) || 'image/jpeg',
+                  data: split[1]
+                }
+              });
+            }
+
+            const resp = await fetch(url, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                contents: [{ role: 'user', parts: parts }]
+              })
+            });
+
+            if (resp.ok) {
+              const data = await resp.json();
+              const candidateText =
+                data &&
+                data.candidates &&
+                data.candidates[0] &&
+                data.candidates[0].content &&
+                data.candidates[0].content.parts &&
+                data.candidates[0].content.parts[0] &&
+                data.candidates[0].content.parts[0].text;
+
+              if (candidateText && candidateText.trim()) {
+                return candidateText.trim();
+              }
+            }
+          } catch (_err) {
+            // Fall through to local tutor engine cleanly
+          }
+        }
+
+        return generateLocalTutorReply(promptText, Boolean(photoObj));
+      }
+
+      // Composer Submit
+      const composerForm = $('composerForm');
+      const questionInput = $('questionInput');
+
+      if (questionInput) {
+        questionInput.addEventListener('input', function () {
+          questionInput.style.height = 'auto';
+          questionInput.style.height = Math.min(questionInput.scrollHeight, 128) + 'px';
+        });
+
+        questionInput.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            if (composerForm && typeof composerForm.requestSubmit === 'function') {
+              composerForm.requestSubmit();
+            } else if (composerForm) {
+              composerForm.dispatchEvent(new Event('submit', { cancelable: true }));
+            }
+          }
+        });
+      }
+
+      if (composerForm) {
+        composerForm.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          if (isBusy) return;
+
+          const textVal = questionInput ? questionInput.value.trim() : '';
+          const hasPhoto = Boolean(attachedPhoto && attachedPhoto.dataUrl);
+
+          if (!textVal && !hasPhoto) return;
+
+          isBusy = true;
+          stopVoice();
+
+          let chat = getActiveChat();
+          if (!chat) {
+            chat = {
+              id: 'chat_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+              title: (textVal || 'Photo Question').slice(0, 42),
+              messages: []
+            };
+            appState.chats.unshift(chat);
+            appState.activeChatId = chat.id;
+          }
+
+          chat.messages.push({
+            id: 'm_' + Date.now() + '_u',
+            role: 'user',
+            text: textVal || 'Please help with this photo.',
+            photo: hasPhoto ? attachedPhoto.dataUrl : ''
+          });
+
+          if (questionInput) {
+            questionInput.value = '';
+            questionInput.style.height = 'auto';
+          }
+
+          const currentPhotoCopy = hasPhoto ? Object.assign({}, attachedPhoto) : null;
+          attachedPhoto = null;
+          const photoBar = $('photoPreviewBar');
+          const fileInput = $('photoFileInput');
+          if (photoBar) photoBar.classList.add('hidden');
+          if (fileInput) fileInput.value = '';
+
+          persist();
+          renderChatView();
+
+          // Show temporary thinking indicator
+          const container = $('chatContainer');
+          const thinkingRow = document.createElement('div');
+          thinkingRow.className = 'flex justify-start';
+          const thinkingBubble = document.createElement('div');
+          thinkingBubble.className = 'rounded-3xl rounded-bl-md px-4 py-3 surface-card text-xs sm:text-sm text-[var(--mute)]';
+          thinkingBubble.textContent = 'Thinking...';
+          thinkingRow.appendChild(thinkingBubble);
+          if (container) {
+            container.appendChild(thinkingRow);
+            const scrollArea = $('chatScrollArea');
+            if (scrollArea) scrollArea.scrollTop = scrollArea.scrollHeight;
+          }
+
+          const replyText = await fetchAiResponse(textVal, currentPhotoCopy);
+
+          chat.messages.push({
+            id: 'm_' + Date.now() + '_a',
+            role: 'assistant',
+            text: replyText
+          });
+
+          if (appState.chats.length > 40) {
+            appState.chats = appState.chats.slice(0, 40);
+          }
+
+          persist();
+          isBusy = false;
+          renderChatView();
+        });
+      }
+
+      // Photo Attach & Remove
+      const attachPhotoBtn = $('attachPhotoBtn');
+      const photoFileInput = $('photoFileInput');
+      const removePhotoBtn = $('removePhotoBtn');
+
+      if (attachPhotoBtn && photoFileInput) {
+        attachPhotoBtn.addEventListener('click', function () {
+          photoFileInput.click();
+        });
+
+        photoFileInput.addEventListener('change', function () {
+          const file = photoFileInput.files && photoFileInput.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = function () {
+            attachedPhoto = {
+              name: file.name || 'Study photo',
+              dataUrl: String(reader.result || '')
+            };
+            const bar = $('photoPreviewBar');
+            const thumb = $('photoPreviewThumb');
+            const label = $('photoPreviewName');
+            if (thumb) thumb.src = attachedPhoto.dataUrl;
+            if (label) label.textContent = attachedPhoto.name;
+            if (bar) bar.classList.remove('hidden');
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      if (removePhotoBtn) {
+        removePhotoBtn.addEventListener('click', function () {
+          attachedPhoto = null;
+          if (photoFileInput) photoFileInput.value = '';
+          const bar = $('photoPreviewBar');
+          if (bar) bar.classList.add('hidden');
+        });
+      }
+
+      // Voice input
+      function showNotice(msg) {
+        let n = $('vpNotice');
+        if (!n) {
+          n = document.createElement('div');
+          n.id = 'vpNotice';
+          n.setAttribute('role', 'status');
+          n.style.cssText = 'position:fixed;left:16px;right:16px;bottom:96px;z-index:60;margin:auto;max-width:420px;padding:10px 14px;border-radius:14px;background:#111827;color:#fff;font-size:13px;text-align:center';
+          document.body.appendChild(n);
+        }
+        n.textContent = msg;
+        n.hidden = false;
+        clearTimeout(n._t);
+        n._t = setTimeout(function () { n.hidden = true; }, 5000);
+      }
+
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const micBtn = $('micBtn');
+      const micLangBtn = $('micLangBtn');
+      let micRec = null;
+      let micOn = false;
+      let micLang = 'en-IN';
+
+      function setMicUi(on) {
+        micOn = on;
+        if (!micBtn) return;
+        micBtn.style.background = on ? '#ef4444' : '';
+        micBtn.style.color = on ? '#fff' : '';
+        micBtn.setAttribute('aria-pressed', String(on));
+      }
+
+      function stopMic() {
+        setMicUi(false);
+        if (micRec) {
+          micRec.onresult = micRec.onend = micRec.onerror = null;
+          try { micRec.abort(); } catch (_e) {}
+          micRec = null;
+        }
+      }
+
+      // One phrase per session (avoids duplicate words on Android), restarted until the user taps stop
+      function listen() {
+        const rec = new SpeechRec();
+        micRec = rec;
+        rec.lang = micLang;
+        rec.interimResults = true;
+        const base = questionInput.value.trim();
+        let heard = false;
+        rec.onresult = function (ev) {
+          const text = Array.from(ev.results).map(function (r) { return r[0].transcript; }).join('');
+          heard = true;
+          questionInput.value = (base ? base + ' ' : '') + text.trim();
+          questionInput.dispatchEvent(new Event('input'));
+        };
+        rec.onerror = function (ev) {
+          const messages = {
+            'not-allowed': 'Mic ki permission band hai. Browser ki site settings mein Microphone "Allow" karein.',
+            'service-not-allowed': 'Is browser mein voice typing band hai. Chrome mein kholkar try karein.',
+            'audio-capture': 'Mic nahin mila. Phone ya computer ka mic check karein.',
+            'network': 'Voice typing ke liye internet chahiye.'
+          };
+          if (messages[ev.error]) { stopMic(); showNotice(messages[ev.error]); }
+        };
+        rec.onend = function () {
+          if (!micOn) return;
+          if (heard) listen();
+          else { stopMic(); showNotice('Kuch sunai nahin diya. Mic dabakar dobara bolein.'); }
+        };
+        rec.start();
+      }
+
+      if (micBtn) {
+        micBtn.addEventListener('click', function () {
+          if (micOn) { stopMic(); return; }
+          if (!SpeechRec) {
+            showNotice('Is browser mein voice typing nahin chalti. Chrome mein kholein.');
+            return;
+          }
+          stopVoice();
+          setMicUi(true);
+          try { listen(); } catch (_e) { stopMic(); showNotice('Mic shuru nahin ho paya. Dobara try karein.'); }
+        });
+      }
+      if (micLangBtn) {
+        micLangBtn.addEventListener('click', function () {
+          stopMic();
+          micLang = micLang === 'en-IN' ? 'hi-IN' : 'en-IN';
+          micLangBtn.textContent = micLang === 'en-IN' ? 'EN' : 'हिं';
+        });
+      }
+      ['sendBtn', 'logoutBtn', 'newChatBtn', 'drawerNewChatBtn'].forEach(function (id) {
+        const el = $(id);
+        if (el) el.addEventListener('click', stopMic);
+      });
+      if (questionInput) {
+        questionInput.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' && !e.shiftKey) stopMic();
+        }, true);
+      }
+
+      // Header New Chat & Sidebar Controls
+      function startNewChat() {
+        stopVoice();
+        appState.activeChatId = null;
+        persist();
+        closeSidebar();
+        renderChatView();
+      }
+
+      const newChatBtn = $('newChatBtn');
+      const drawerNewChatBtn = $('drawerNewChatBtn');
+      if (newChatBtn) newChatBtn.addEventListener('click', startNewChat);
+      if (drawerNewChatBtn) drawerNewChatBtn.addEventListener('click', startNewChat);
+
+      const menuBtn = $('menuBtn');
+      const closeSidebarBtn = $('closeSidebarBtn');
+      const sidebarBackdrop = $('sidebarBackdrop');
+      if (menuBtn) menuBtn.addEventListener('click', openSidebar);
+      if (closeSidebarBtn) closeSidebarBtn.addEventListener('click', closeSidebar);
+      if (sidebarBackdrop) sidebarBackdrop.addEventListener('click', closeSidebar);
+
+      const historySearchInput = $('historySearchInput');
+      if (historySearchInput) {
+        historySearchInput.addEventListener('input', renderHistoryList);
+      }
+
+      function renderHistoryList() {
+        const listEl = $('chatHistoryList');
+        if (!listEl) return;
+        const query = historySearchInput ? historySearchInput.value.trim().toLowerCase() : '';
+        listEl.innerHTML = '';
+
+        const matches = appState.chats.filter(function (c) {
+          if (!query) return true;
+          const titleMatch = (c.title || '').toLowerCase().includes(query);
+          const msgMatch = Array.isArray(c.messages) && c.messages.some(function (m) {
+            return (m.text || '').toLowerCase().includes(query);
+          });
+          return titleMatch || msgMatch;
+        });
+
+        if (matches.length === 0) {
+          const emptyP = document.createElement('p');
+          emptyP.className = 'text-xs text-[var(--mute)] text-center py-6';
+          emptyP.textContent = 'No study chats found.';
+          listEl.appendChild(emptyP);
+          return;
+        }
+
+        matches.forEach(function (c) {
+          const item = document.createElement('div');
+          const active = c.id === appState.activeChatId;
+          item.className =
+            'flex items-center justify-between gap-2 p-2.5 rounded-2xl transition ' +
+            (active ? 'bg-[var(--acc-soft)] font-bold' : 'hover:bg-black/5 dark:hover:bg-white/5');
+
+          const openBtn = document.createElement('button');
+          openBtn.type = 'button';
+          openBtn.className = 'flex-1 min-w-0 text-left text-xs sm:text-sm truncate cursor-pointer';
+          openBtn.textContent = c.title || 'Study Chat';
+          openBtn.addEventListener('click', function () {
+            stopVoice();
+            appState.activeChatId = c.id;
+            persist();
+            closeSidebar();
+            renderChatView();
+          });
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.setAttribute('aria-label', 'Delete chat');
+          delBtn.className = 'text-xs text-[var(--mute)] hover:text-red-500 px-1.5 py-0.5 rounded-lg transition cursor-pointer shrink-0';
+          delBtn.textContent = '✕';
+          delBtn.addEventListener('click', function (ev) {
+            ev.stopPropagation();
+            appState.chats = appState.chats.filter(function (x) { return x.id !== c.id; });
+            if (appState.activeChatId === c.id) {
+              appState.activeChatId = null;
+              renderChatView();
+            }
+            persist();
+            renderHistoryList();
+          });
+
+          item.append(openBtn, delBtn);
+          listEl.appendChild(item);
+        });
+      }
+
+      const editProfileBtn = $('editProfileBtn');
+      if (editProfileBtn) {
+        editProfileBtn.addEventListener('click', function () {
+          closeSidebar();
+          const nameInput = $('studentNameInput');
+          const classSelect = $('studentClassInput');
+          if (nameInput) nameInput.value = (appState.profile && appState.profile.name) || '';
+          if (classSelect) classSelect.value = (appState.profile && appState.profile.studentClass) || 'Class 9';
+          showScreen('profile');
+        });
+      }
+
+      const logoutBtn = $('logoutBtn');
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', function () {
+          stopVoice();
+          appState.auth = null;
+          appState.activeChatId = null;
+          persist();
+          closeSidebar();
+          showScreen('login');
+        });
+      }
+
+      // Get Plus & Payment Checkout Modal
+      const getPlusBtn = $('getPlusBtn');
+      const plusModal = $('plusModal');
+      const closePlusModalBtn = $('closePlusModalBtn');
+      const planCardsContainer = $('planCardsContainer');
+      const paymentCheckoutBox = $('paymentCheckoutBox');
+      const paymentSuccessBox = $('paymentSuccessBox');
+      const changePlanBtn = $('changePlanBtn');
+      const payMethodUpiBtn = $('payMethodUpiBtn');
+      const payMethodCardBtn = $('payMethodCardBtn');
+      const upiFields = $('upiFields');
+      const cardFields = $('cardFields');
+      const confirmPaymentBtn = $('confirmPaymentBtn');
+
+      function resetPlusModalView() {
+        selectedCheckoutPlan = null;
+        selectedPayMethod = 'UPI';
+        if (planCardsContainer) planCardsContainer.classList.remove('hidden');
+        if (paymentCheckoutBox) paymentCheckoutBox.classList.add('hidden');
+        if (paymentSuccessBox) paymentSuccessBox.classList.add('hidden');
+        const pErr = $('paymentError');
+        if (pErr) pErr.classList.add('hidden');
+      }
+
+      if (getPlusBtn && plusModal) {
+        getPlusBtn.addEventListener('click', function () {
+          resetPlusModalView();
+          if (appState.subscription && paymentSuccessBox) {
+            const sTitle = $('paymentSuccessTitle');
+            const sDetail = $('paymentSuccessDetail');
+            if (sTitle) sTitle.textContent = 'Active Plan: ' + appState.subscription.plan + ' (' + appState.subscription.price + ')';
+            if (sDetail) sDetail.textContent = 'Paid via ' + appState.subscription.method + ' • Enjoy Study Ninja Plus.';
+            paymentSuccessBox.classList.remove('hidden');
+          }
+          plusModal.classList.remove('hidden');
+        });
+      }
+
+      if (closePlusModalBtn && plusModal) {
+        closePlusModalBtn.addEventListener('click', function () {
+          plusModal.classList.add('hidden');
+        });
+      }
+
+      document.querySelectorAll('.plan-option').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectedCheckoutPlan = {
+            plan: btn.getAttribute('data-plan') || 'Pro',
+            price: btn.getAttribute('data-price') || '₹149',
+            period: btn.getAttribute('data-period') || '/ month'
+          };
+
+          if (planCardsContainer) planCardsContainer.classList.add('hidden');
+          if (paymentSuccessBox) paymentSuccessBox.classList.add('hidden');
+          if (paymentCheckoutBox) paymentCheckoutBox.classList.remove('hidden');
+
+          const pErr = $('paymentError');
+          if (pErr) pErr.classList.add('hidden');
+
+          const cTitle = $('checkoutPlanTitle');
+          const cAmt = $('checkoutPlanAmount');
+          if (cTitle) cTitle.textContent = 'Study Ninja ' + selectedCheckoutPlan.plan;
+          if (cAmt) cAmt.textContent = selectedCheckoutPlan.price + ' ' + selectedCheckoutPlan.period;
+        });
+      });
+
+      if (changePlanBtn) {
+        changePlanBtn.addEventListener('click', function () {
+          resetPlusModalView();
+        });
+      }
+
+      function setPayMethod(method) {
+        selectedPayMethod = method;
+        if (method === 'UPI') {
+          if (payMethodUpiBtn) payMethodUpiBtn.className = 'py-2 px-3 rounded-xl text-xs font-bold bg-[#0f7b5f] text-white transition cursor-pointer';
+          if (payMethodCardBtn) payMethodCardBtn.className = 'py-2 px-3 rounded-xl text-xs font-bold surface-card transition cursor-pointer';
+          if (upiFields) upiFields.classList.remove('hidden');
+          if (cardFields) cardFields.classList.add('hidden');
+        } else {
+          if (payMethodCardBtn) payMethodCardBtn.className = 'py-2 px-3 rounded-xl text-xs font-bold bg-[#0f7b5f] text-white transition cursor-pointer';
+          if (payMethodUpiBtn) payMethodUpiBtn.className = 'py-2 px-3 rounded-xl text-xs font-bold surface-card transition cursor-pointer';
+          if (cardFields) cardFields.classList.remove('hidden');
+          if (upiFields) upiFields.classList.add('hidden');
+        }
+      }
+
+      if (payMethodUpiBtn) {
+        payMethodUpiBtn.addEventListener('click', function () {
+          setPayMethod('UPI');
+        });
+      }
+
+      if (payMethodCardBtn) {
+        payMethodCardBtn.addEventListener('click', function () {
+          setPayMethod('Card');
+        });
+      }
+
+      if (confirmPaymentBtn) {
+        confirmPaymentBtn.addEventListener('click', function () {
+          if (!selectedCheckoutPlan) return;
+          const pErr = $('paymentError');
+
+          if (selectedPayMethod === 'UPI') {
+            const upiVal = $('upiIdInput') ? $('upiIdInput').value.trim() : '';
+            if (!upiVal || upiVal.indexOf('@') < 1) {
+              if (pErr) {
+                pErr.textContent = 'Please enter a valid UPI ID (e.g. student@upi).';
+                pErr.classList.remove('hidden');
+              }
+              return;
+            }
+          } else {
+            const cardDigits = $('cardNumberInput') ? $('cardNumberInput').value.replace(/\D/g, '') : '';
+            const expVal = $('cardExpiryInput') ? $('cardExpiryInput').value.trim() : '';
+            const cvvDigits = $('cardCvvInput') ? $('cardCvvInput').value.replace(/\D/g, '') : '';
+            if (cardDigits.length < 12 || !expVal || cvvDigits.length < 3) {
+              if (pErr) {
+                pErr.textContent = 'Please enter valid card details.';
+                pErr.classList.remove('hidden');
+              }
+              return;
+            }
+          }
+
+          if (pErr) pErr.classList.add('hidden');
+
+          appState.subscription = {
+            plan: selectedCheckoutPlan.plan,
+            price: selectedCheckoutPlan.price,
+            period: selectedCheckoutPlan.period,
+            method: selectedPayMethod,
+            paidAt: new Date().toISOString()
+          };
+          persist();
+          syncSidebarUserInfo();
+
+          if (paymentCheckoutBox) paymentCheckoutBox.classList.add('hidden');
+          if (paymentSuccessBox) {
+            const sTitle = $('paymentSuccessTitle');
+            const sDetail = $('paymentSuccessDetail');
+            if (sTitle) {
+              sTitle.textContent = '✓ Payment Confirmed — ' + selectedCheckoutPlan.plan + ' (' + selectedCheckoutPlan.price + ')';
+            }
+            if (sDetail) {
+              sDetail.textContent = 'Activated via ' + selectedPayMethod + ' for ' + ((appState.profile && appState.profile.name) || 'Student') + '.';
+            }
+            paymentSuccessBox.classList.remove('hidden');
+          }
+        });
+      }
+
+      // Boot immediately on load
+      function bootApp() {
+        mountLogos();
+        if (!appState.auth) {
+          showScreen('login');
+        } else if (!appState.profile.name || !appState.profile.studentClass) {
+          const nameInput = $('studentNameInput');
+          const classSelect = $('studentClassInput');
+          if (nameInput) nameInput.value = appState.profile.name || '';
+          if (classSelect) classSelect.value = appState.profile.studentClass || 'Class 9';
+          showScreen('profile');
+        } else {
+          showScreen('app');
+          renderChatView();
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bootApp);
+      } else {
+        bootApp();
+      }
+    })();
+  </script>
+</body>
+</html>
