@@ -97,6 +97,8 @@
       margin-bottom: 0.25rem;
     }
   </style>
+<style>#upiFields,#cardFields,#payMethodUpiBtn,#payMethodCardBtn{display:none!important}</style>
+<style>#getPlusBtn{display:none!important}</style>
 </head>
 <body class="h-screen w-screen overflow-hidden flex flex-col select-none sm:select-auto">
 
@@ -104,6 +106,8 @@
   <script>
     window.VIDYAPEETH_CONFIG = {
       geminiApiKey: '',
+      // Paise lene ke liye apni (ya parent ki) UPI ID yahan likhein, jaise 'naam@bank'
+      upiId: '',
       geminiModel: 'gemini-2.5-flash',
       // Google Cloud Console se "OAuth 2.0 Client ID (Web application)" yahan paste karein
       googleClientId: '577968230739-25g39loa1msan086qm8ul8lmgouea2um.apps.googleusercontent.com'
@@ -137,7 +141,7 @@
         </h1>
         <p class="text-sm font-bold">Class 9 to 12</p>
         <p class="text-xs sm:text-sm text-[var(--mute)]">
-          Smart Study Partner • अपकी पढ़ाई का भरोसेमंद साथी
+          Smart Study Partner • आपकी पढ़ाई का भरोसेमंद साथी
         </p>
       </div>
 
@@ -487,6 +491,10 @@
               <path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z" />
               <path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3" />
             </svg>
+          </button>
+          <button type="button" id="voiceChatBtn" aria-label="Voice chat" title="Bolkar baat karein"
+            class="flex w-10 h-10 rounded-full items-center justify-center bg-[var(--acc-soft)] cursor-pointer shrink-0">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 10v4M9 6v12M14 3v18M19 8v8"/></svg>
           </button>
 
           <button
@@ -1155,6 +1163,20 @@
       }
 
       const continueGoogleBtn = $('continueGoogleBtn');
+      if (continueGoogleBtn && googleClientId && location.protocol !== 'file:') {
+        const direct = document.createElement('script');
+        direct.src = 'https://accounts.google.com/gsi/client';
+        direct.onload = function () {
+          window.google.accounts.id.initialize({ client_id: googleClientId, callback: onGoogleCredential, auto_select: false });
+          googleReady = true;
+          const slot = document.createElement('div');
+          slot.style.cssText = 'display:flex;justify-content:center;min-height:44px';
+          continueGoogleBtn.after(slot);
+          window.google.accounts.id.renderButton(slot, { theme: 'outline', size: 'large', shape: 'pill', text: 'continue_with', width: Math.min(360, window.innerWidth - 90) });
+          continueGoogleBtn.style.display = 'none';
+        };
+        document.head.appendChild(direct);
+      }
       if (continueGoogleBtn) {
         continueGoogleBtn.addEventListener('click', function () {
           if (!googleClientId) {
@@ -1483,7 +1505,8 @@
 
             // Top bar placed ABOVE the AI answer text
             const topBar = document.createElement('div');
-            topBar.className = 'flex flex-wrap items-center gap-1.5 mb-2.5 pb-2 border-b border-[var(--border)]';
+            topBar.className = 'flex flex-wrap items-center gap-1.5 mt-3 pt-2 border-t border-[var(--border)]';
+            topBar.dataset.tools = '1';
 
             const listenBtn = document.createElement('button');
             listenBtn.type = 'button';
@@ -1512,11 +1535,10 @@
             badBtn.className = 'px-2.5 py-1 rounded-full text-xs font-semibold surface-card hover:bg-red-500/10 hover:text-red-500 transition cursor-pointer';
 
             topBar.append(listenBtn, copyBtn, goodBtn, badBtn);
-            bubble.appendChild(topBar);
 
             // Feedback panel ABOVE the answer text
             const fbPanel = document.createElement('div');
-            fbPanel.className = 'hidden mb-3 p-3 rounded-2xl bg-[var(--bg)] border border-[var(--border)] space-y-2';
+            fbPanel.className = 'hidden mt-2 p-3 rounded-2xl bg-[var(--bg)] border border-[var(--border)] space-y-2';
 
             const fbPrompt = document.createElement('div');
             fbPrompt.className = 'text-xs font-bold text-[var(--mute)]';
@@ -1541,7 +1563,8 @@
 
             otherBox.append(otherInput, otherSendBtn);
             fbPanel.append(fbPrompt, chipsBox, otherBox, fbConfirm);
-            bubble.appendChild(fbPanel);
+
+            bubble.append(topBar, fbPanel);
 
             const openFeedback = function (mode) {
               fbPanel.classList.remove('hidden');
@@ -1615,6 +1638,11 @@
             bubble.appendChild(contentDiv);
           }
 
+          if (!isUser) {
+            // Jawab upar, buttons neeche
+            const tools = bubble.querySelector('[data-tools]');
+            if (tools) bubble.append(tools, tools.nextElementSibling);
+          }
           row.appendChild(bubble);
           container.appendChild(row);
         });
@@ -1837,6 +1865,7 @@
           }
 
           const replyText = await fetchAiResponse(textVal, currentPhotoCopy);
+          setTimeout(function () { document.dispatchEvent(new CustomEvent('ninja-reply', { detail: replyText })); }, 0);
 
           chat.messages.push({
             id: 'm_' + Date.now() + '_a',
@@ -1983,6 +2012,105 @@
           micLangBtn.textContent = micLang === 'en-IN' ? 'EN' : 'हिं';
         });
       }
+      // Voice chat: aap bolo, app jawab bolkar sunaye
+      let vc = null;
+      let vcRec = null;
+      let vcRun = 0;
+
+      function vcStatus(msg) { if (vc) vc.querySelector('p').textContent = msg; }
+
+      function vcHalt() {
+        vcRun++;
+        if (vcRec) { try { vcRec.abort(); } catch (_e) {} vcRec = null; }
+        stopVoice();
+      }
+
+      function vcClose() {
+        vcHalt();
+        if (vc) { vc.remove(); vc = null; }
+      }
+
+      function vcListen() {
+        if (!vc) return;
+        vcHalt();
+        const run = vcRun;
+        const rec = new SpeechRec();
+        vcRec = rec;
+        rec.lang = micLang;
+        rec.interimResults = true;
+        let said = '';
+        rec.onresult = function (ev) {
+          said = Array.from(ev.results).map(function (r) { return r[0].transcript; }).join('').trim();
+          if (run === vcRun) vcStatus(said);
+        };
+        rec.onerror = function (ev) {
+          if (run === vcRun && ev.error === 'not-allowed') { vcClose(); showNotice('Mic ki permission "Allow" karein.'); }
+        };
+        rec.onend = function () {
+          if (run !== vcRun || !vc) return;
+          if (!said) { vcStatus('Tap Speak to talk'); return; }
+          vcStatus('Thinking...');
+          questionInput.value = said;
+          questionInput.form.requestSubmit();
+        };
+        vcStatus('Listening...');
+        try { rec.start(); } catch (_e) { vcStatus('Tap Speak to talk'); }
+      }
+
+      // Naya jawab likhte hue dikhe
+      document.addEventListener('ninja-reply', function () {
+        const box = $('chatContainer');
+        const tools = box && box.lastElementChild && box.lastElementChild.querySelector('[data-tools]');
+        if (!tools) return;
+        const walker = document.createTreeWalker(tools.parentElement, NodeFilter.SHOW_TEXT);
+        const nodes = [];
+        let node;
+        while ((node = walker.nextNode()) && !tools.contains(node)) nodes.push([node, node.nodeValue]);
+        nodes.forEach(function (n) { n[0].nodeValue = ''; });
+        tools.style.visibility = 'hidden';
+        let i = 0;
+        let pos = 0;
+        const timer = setInterval(function () {
+          if (i >= nodes.length) { clearInterval(timer); tools.style.visibility = ''; return; }
+          pos += 3;
+          nodes[i][0].nodeValue = nodes[i][1].slice(0, pos);
+          if (pos >= nodes[i][1].length) { i++; pos = 0; }
+        }, 20);
+      });
+
+      document.addEventListener('ninja-reply', function (ev) {
+        if (!vc) return;
+        vcHalt();
+        const run = vcRun;
+        const text = String(ev.detail || '').replace(/[*#`_]/g, '');
+        if (!window.speechSynthesis) { vcStatus(text); return; }
+        // Lambe jawab ko tukdon mein bolein, warna Chrome beech mein ruk jata hai
+        const parts = text.match(/[^.!?।\n]{1,180}[.!?।\n]?/g) || [text];
+        vcStatus('Speaking... tap Speak to interrupt');
+        parts.forEach(function (part, i) {
+          const u = new SpeechSynthesisUtterance(part);
+          u.lang = /[\u0900-\u097F]/.test(part) ? 'hi-IN' : 'en-IN';
+          if (i === parts.length - 1) u.onend = function () { if (run === vcRun) vcListen(); };
+          window.speechSynthesis.speak(u);
+        });
+      });
+
+      const voiceChatBtn = $('voiceChatBtn');
+      if (voiceChatBtn) {
+        voiceChatBtn.addEventListener('click', function () {
+          if (!SpeechRec) { showNotice('Voice chat ke liye Chrome mein kholein.'); return; }
+          stopMic();
+          vc = document.createElement('div');
+          vc.style.cssText = 'position:fixed;left:8px;right:8px;bottom:8px;z-index:55;max-width:640px;margin:auto;background:var(--bg);color:var(--ink);border:1px solid var(--border);border-radius:26px;box-shadow:0 -4px 24px rgba(0,0,0,.18);padding:14px';
+          vc.innerHTML = '<p aria-live="polite" style="min-height:44px;max-height:110px;overflow:auto;font-size:15px;margin-bottom:10px"></p><div style="display:flex;align-items:center;justify-content:space-between"><button type="button" style="padding:10px 18px;border-radius:99px;background:#0f7b5f;color:#fff;font-weight:700">🎤 Speak</button><button type="button" aria-label="End voice chat" style="padding:10px 18px;border-radius:99px;background:#111827;color:#fff;font-weight:700">✕ End</button></div>';
+          document.body.appendChild(vc);
+          const buttons = vc.querySelectorAll('button');
+          buttons[0].addEventListener('click', vcListen);
+          buttons[1].addEventListener('click', vcClose);
+          vcListen();
+        });
+      }
+
       ['sendBtn', 'logoutBtn', 'newChatBtn', 'drawerNewChatBtn'].forEach(function (id) {
         const el = $(id);
         if (el) el.addEventListener('click', stopMic);
@@ -2205,57 +2333,21 @@
         });
       }
 
+      // Asli UPI payment. Bina server ke payment check nahin ho sakta, isliye Plus apne aap chalu nahin hota
+      appState.subscription = null;
       if (confirmPaymentBtn) {
         confirmPaymentBtn.addEventListener('click', function () {
-          if (!selectedCheckoutPlan) return;
           const pErr = $('paymentError');
-
-          if (selectedPayMethod === 'UPI') {
-            const upiVal = $('upiIdInput') ? $('upiIdInput').value.trim() : '';
-            if (!upiVal || upiVal.indexOf('@') < 1) {
-              if (pErr) {
-                pErr.textContent = 'Please enter a valid UPI ID (e.g. student@upi).';
-                pErr.classList.remove('hidden');
-              }
-              return;
-            }
-          } else {
-            const cardDigits = $('cardNumberInput') ? $('cardNumberInput').value.replace(/\D/g, '') : '';
-            const expVal = $('cardExpiryInput') ? $('cardExpiryInput').value.trim() : '';
-            const cvvDigits = $('cardCvvInput') ? $('cardCvvInput').value.replace(/\D/g, '') : '';
-            if (cardDigits.length < 12 || !expVal || cvvDigits.length < 3) {
-              if (pErr) {
-                pErr.textContent = 'Please enter valid card details.';
-                pErr.classList.remove('hidden');
-              }
-              return;
-            }
-          }
-
-          if (pErr) pErr.classList.add('hidden');
-
-          appState.subscription = {
-            plan: selectedCheckoutPlan.plan,
-            price: selectedCheckoutPlan.price,
-            period: selectedCheckoutPlan.period,
-            method: selectedPayMethod,
-            paidAt: new Date().toISOString()
+          const upiId = (window.VIDYAPEETH_CONFIG || {}).upiId;
+          const say = function (msg) {
+            if (pErr) { pErr.textContent = msg; pErr.classList.remove('hidden'); }
           };
-          persist();
-          syncSidebarUserInfo();
-
-          if (paymentCheckoutBox) paymentCheckoutBox.classList.add('hidden');
-          if (paymentSuccessBox) {
-            const sTitle = $('paymentSuccessTitle');
-            const sDetail = $('paymentSuccessDetail');
-            if (sTitle) {
-              sTitle.textContent = '✓ Payment Confirmed — ' + selectedCheckoutPlan.plan + ' (' + selectedCheckoutPlan.price + ')';
-            }
-            if (sDetail) {
-              sDetail.textContent = 'Activated via ' + selectedPayMethod + ' for ' + ((appState.profile && appState.profile.name) || 'Student') + '.';
-            }
-            paymentSuccessBox.classList.remove('hidden');
-          }
+          const active = $('checkoutPlanAmount').textContent.match(/₹\s?(\d+)/);
+          if (!upiId) { say('Payment abhi chalu nahin hai.'); return; }
+          if (!active) { say('Pehle plan chunein.'); return; }
+          say('UPI app khul raha hai. Payment ke baad screenshot app owner ko bhejein; check hone par Plus milega.');
+          location.href = 'upi://pay?pa=' + encodeURIComponent(upiId) + '&pn=' + encodeURIComponent('Study Ninja') +
+            '&am=' + active[1] + '&cu=INR&tn=' + encodeURIComponent('Study Ninja Plus');
         });
       }
 
