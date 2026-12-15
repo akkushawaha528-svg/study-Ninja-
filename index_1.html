@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Study Ninja Class 9 to 12</title>
+  <title>Study Ninja (18+)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -98,6 +98,8 @@
     }
   </style>
 <style>#upiFields,#cardFields,#payMethodUpiBtn,#payMethodCardBtn{display:none!important}</style>
+<style>#getPlusBtn{display:none!important}</style>
+<style>#studentClassInput,label[for="studentClassInput"]{display:none!important}</style>
 </head>
 <body class="h-screen w-screen overflow-hidden flex flex-col select-none sm:select-auto">
 
@@ -106,11 +108,13 @@
     window.VIDYAPEETH_CONFIG = {
       geminiApiKey: '',
       // Paise lene ke liye apni (ya parent ki) UPI ID yahan likhein, jaise 'naam@bank'
-      upiId: '9517068925@ybl',
-      geminiModel: 'gemini-2.5-flash',
+      upiId: '',
+      geminiModel: 'gemini-3.5-flash',
       // Google Cloud Console se "OAuth 2.0 Client ID (Web application)" yahan paste karein
       googleClientId: '577968230739-25g39loa1msan086qm8ul8lmgouea2um.apps.googleusercontent.com'
     };
+    // Key sirf is phone mein rehti hai, file ya GitHub mein nahin
+    try { window.VIDYAPEETH_CONFIG.geminiApiKey = localStorage.getItem('ninjaAiKey') || ''; } catch (_e) {}
   </script>
 
   <!-- Reusable SVG Logo Template -->
@@ -138,10 +142,10 @@
         <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0f7b5f] dark:text-[#29b88d]">
           Study Ninja
         </h1>
-        <p class="text-sm font-bold">Class 9 to 12</p>
         <p class="text-xs sm:text-sm text-[var(--mute)]">
           Smart Study Partner • आपकी पढ़ाई का भरोसेमंद साथी
         </p>
+        <p class="text-xs font-semibold text-[var(--mute)]">Sirf 18+ ke liye</p>
       </div>
 
       <form id="loginForm" class="space-y-3.5" novalidate>
@@ -335,7 +339,7 @@
     <div class="w-full max-w-md mx-auto surface-card rounded-3xl p-6 sm:p-7 space-y-5">
       <div class="flex flex-col items-center text-center space-y-2">
         <div class="logo-slot"></div>
-        <h2 class="text-xl sm:text-2xl font-extrabold">Complete Your Student Profile</h2>
+        <h2 class="text-xl sm:text-2xl font-extrabold">Apna naam likhein</h2>
         <p class="text-xs sm:text-sm text-[var(--mute)]">
           अपना नाम और क्लास बताएं ताकि होम स्क्रीन आपके हिसाब से तैयार हो सके।
         </p>
@@ -362,15 +366,10 @@
             id="studentClassInput"
             class="w-full rounded-2xl px-4 py-3 text-sm surface-card focus:outline-none focus:ring-2 focus:ring-[#0f7b5f]"
           >
-            <option value="">Select your class</option>
-            <option value="Class 6">Class 6</option>
-            <option value="Class 7">Class 7</option>
-            <option value="Class 8">Class 8</option>
-            <option value="Class 9" selected>Class 9</option>
-            <option value="Class 10">Class 10</option>
-            <option value="Class 11">Class 11</option>
-            <option value="Class 12">Class 12</option>
-            <option value="College / Exam Prep">College / Exam Prep</option>
+            <option value="">Select your goal</option>
+            <option value="College / Exam Prep" selected>College / Exam Prep</option>
+            <option value="Competitive Exam">Competitive Exam</option>
+            <option value="Self Learning (18+)">Self Learning (18+)</option>
           </select>
         </div>
 
@@ -404,7 +403,6 @@
 
         <span class="font-extrabold text-base sm:text-lg tracking-tight text-[#0f7b5f] dark:text-[#29b88d] leading-tight whitespace-nowrap">
           Study Ninja
-          <span class="block text-[11px] font-semibold text-[var(--mute)]">Class 9 to 12</span>
         </span>
       </div>
 
@@ -563,6 +561,7 @@
         >
           Edit
         </button>
+        <button type="button" id="aiKeyBtn" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold surface-card cursor-pointer shrink-0">AI Key</button>
       </div>
 
       <button
@@ -794,6 +793,7 @@
       };
 
       let appState = Object.assign({}, initialState, readStorage() || {});
+      if (appState.profile) appState.profile.studentClass = 'Adult';
       // Purane demo Google accounts ka saved login hata dein
       if (appState.auth && /^(ansh\.kumar\.study|riya\.sharma\.school|kabir\.verma\.prep)@gmail\.com$/.test(appState.auth.contact)) {
         appState = Object.assign({}, initialState);
@@ -1063,7 +1063,7 @@
         const metaEl = $('sidebarAuthMeta');
 
         const displayName = (appState.profile && appState.profile.name) || (appState.auth && appState.auth.username) || 'Student';
-        const displayClass = (appState.profile && appState.profile.studentClass) || 'Class 9';
+        const displayClass = (appState.profile && appState.profile.studentClass) || 'College / Exam Prep';
 
         if (nameEl) nameEl.textContent = displayName;
         if (classBadge) classBadge.textContent = displayClass;
@@ -1086,6 +1086,9 @@
           appState.activeChatId = null;
         }
         appState.owner = key;
+        const loginName = String(authInfo.username || '').trim();
+        if (!appState.profile.name && loginName && loginName !== 'Student') appState.profile.name = loginName;
+        appState.profile.studentClass = 'Adult';
         appState.auth = authInfo;
         if (!appState.profile.name && authInfo.username && authInfo.username !== 'Student') {
           appState.profile.name = authInfo.username;
@@ -1096,7 +1099,7 @@
           const nameInput = $('studentNameInput');
           const classSelect = $('studentClassInput');
           if (nameInput) nameInput.value = appState.profile.name || '';
-          if (classSelect) classSelect.value = appState.profile.studentClass || 'Class 9';
+          if (classSelect) classSelect.value = appState.profile.studentClass || 'College / Exam Prep';
           showScreen('profile');
         } else {
           showScreen('app');
@@ -1159,6 +1162,20 @@
         }
         box.innerHTML = '';
         window.google.accounts.id.renderButton(box, { theme: 'outline', size: 'large', text: 'continue_with', width: 280 });
+      }
+
+      const aiKeyBtn = $('aiKeyBtn');
+      if (aiKeyBtn) {
+        aiKeyBtn.addEventListener('click', function () {
+          const key = window.prompt('Sirf 18+ ke liye. Apni Gemini API key paste karein (hatane ke liye khali chhodkar OK dabayein):', '');
+          if (key === null) return;
+          try {
+            if (key.trim()) localStorage.setItem('ninjaAiKey', key.trim());
+            else localStorage.removeItem('ninjaAiKey');
+          } catch (_e) {}
+          window.VIDYAPEETH_CONFIG.geminiApiKey = key.trim();
+          window.alert(key.trim() ? 'AI key save ho gayi.' : 'AI key hata di.');
+        });
       }
 
       const continueGoogleBtn = $('continueGoogleBtn');
@@ -1307,7 +1324,7 @@
             return;
           }
 
-          if (!classVal) {
+          if (false) {
             if (pErr) {
               pErr.textContent = 'Please select your class.';
               pErr.classList.remove('hidden');
@@ -1316,7 +1333,7 @@
           }
 
           if (pErr) pErr.classList.add('hidden');
-          appState.profile = { name: nameVal, studentClass: classVal };
+          appState.profile = { name: nameVal, studentClass: 'Adult' };
           persist();
           showScreen('app');
           renderChatView();
@@ -1394,7 +1411,7 @@
       function renderHomeWelcome(container) {
         const cfg = getTimeBannerConfig();
         const studentName = (appState.profile && appState.profile.name) || 'Ansh';
-        const studentClass = (appState.profile && appState.profile.studentClass) || 'Class 9';
+        const studentClass = (appState.profile && appState.profile.studentClass) || 'College / Exam Prep';
         const gradId = 'skyGrad_' + Math.floor(Math.random() * 100000);
 
         const wrapper = document.createElement('div');
@@ -1454,7 +1471,7 @@
 
         const badge = document.createElement('span');
         badge.className = 'inline-block px-3 py-1 rounded-full text-xs font-bold bg-[var(--acc-soft)] text-[#0f7b5f] dark:text-[#29b88d]';
-        badge.textContent = studentClass + ' • Study Ninja';
+        badge.textContent = 'Study Ninja';
 
         body.append(logoWrap, heading, badge);
         card.appendChild(body);
@@ -1504,7 +1521,8 @@
 
             // Top bar placed ABOVE the AI answer text
             const topBar = document.createElement('div');
-            topBar.className = 'flex flex-wrap items-center gap-1.5 mb-2.5 pb-2 border-b border-[var(--border)]';
+            topBar.className = 'flex flex-wrap items-center gap-1.5 mt-3 pt-2 border-t border-[var(--border)]';
+            topBar.dataset.tools = '1';
 
             const listenBtn = document.createElement('button');
             listenBtn.type = 'button';
@@ -1533,11 +1551,10 @@
             badBtn.className = 'px-2.5 py-1 rounded-full text-xs font-semibold surface-card hover:bg-red-500/10 hover:text-red-500 transition cursor-pointer';
 
             topBar.append(listenBtn, copyBtn, goodBtn, badBtn);
-            bubble.appendChild(topBar);
 
             // Feedback panel ABOVE the answer text
             const fbPanel = document.createElement('div');
-            fbPanel.className = 'hidden mb-3 p-3 rounded-2xl bg-[var(--bg)] border border-[var(--border)] space-y-2';
+            fbPanel.className = 'hidden mt-2 p-3 rounded-2xl bg-[var(--bg)] border border-[var(--border)] space-y-2';
 
             const fbPrompt = document.createElement('div');
             fbPrompt.className = 'text-xs font-bold text-[var(--mute)]';
@@ -1562,7 +1579,8 @@
 
             otherBox.append(otherInput, otherSendBtn);
             fbPanel.append(fbPrompt, chipsBox, otherBox, fbConfirm);
-            bubble.appendChild(fbPanel);
+
+            bubble.append(topBar, fbPanel);
 
             const openFeedback = function (mode) {
               fbPanel.classList.remove('hidden');
@@ -1636,6 +1654,11 @@
             bubble.appendChild(contentDiv);
           }
 
+          if (!isUser) {
+            // Jawab upar, buttons neeche
+            const tools = bubble.querySelector('[data-tools]');
+            if (tools) bubble.append(tools, tools.nextElementSibling);
+          }
           row.appendChild(bubble);
           container.appendChild(row);
         });
@@ -1651,7 +1674,7 @@
         const q = String(questionText || '').trim();
         const lower = q.toLowerCase();
         const studentName = (appState.profile && appState.profile.name) || 'Ansh';
-        const studentClass = (appState.profile && appState.profile.studentClass) || 'Class 9';
+        const studentClass = (appState.profile && appState.profile.studentClass) || 'College / Exam Prep';
         const isHindi = /[\u0900-\u097F]/.test(q) || lower.includes('hindi') || lower.includes('samjhao') || lower.includes('batao');
 
         if (hasPhoto && !q) {
@@ -1664,7 +1687,7 @@
           const classLabel = lower.includes('9') || lower.includes('ninth') ? 'Class 9' : studentClass;
           if (isHindi) {
             return (
-              '**' + studentName + ', यह ' + classLabel + ' के लिए एक संतुलित स्टडी टाइम टेबल है:**\n' +
+              '**' + studentName + ', यह एक संतुलित स्टडी टाइम टेबल है:**\n' +
               '- **6:00 AM – 6:45 AM:** उठना, फ्रेश होना और हल्का रिवीजन\n' +
               '- **7:00 AM – 8:30 AM:** Mathematics (प्रैक्टिस के साथ)\n' +
               '- **8:30 AM – 9:30 AM:** नाश्ता और स्कूल/कोचिंग की तैयारी\n' +
@@ -1674,7 +1697,7 @@
             );
           }
           return (
-            '**Here is a practical daily study timetable for ' + studentName + ' (' + classLabel + '):**\n' +
+            '**Here is a practical daily study timetable for ' + studentName + ':**\n' +
             '- **6:00 AM – 6:45 AM:** Wake up, refresh, and review formulas or key notes\n' +
             '- **7:00 AM – 8:30 AM:** Mathematics (focus on solving practice problems)\n' +
             '- **8:30 AM – 9:30 AM:** Breakfast and school/morning prep\n' +
@@ -1707,7 +1730,7 @@
 
         if (isHindi) {
           return (
-            '**नमस्ते ' + studentName + ' (' + studentClass + '):**\n' +
+            '**नमस्ते ' + studentName + ':**\n' +
             '- आपने पूछा: "' + q + '"\n' +
             '- मुख्य बिंदु: इस विषय को छोटे-छोटे हिस्सों में बाँटकर रोज़ 20–30 मिनट प्रैक्टिस करें।\n' +
             '- अगला कदम: यदि आप किसी खास चैप्टर, फॉर्मूला या सवाल का हल चाहते हैं, तो पूछें।'
@@ -1715,7 +1738,7 @@
         }
 
         return (
-          '**Study Guide for ' + studentName + ' (' + studentClass + '):**\n' +
+          '**Study Guide for ' + studentName + ':**\n' +
           '- Question: "' + q + '"\n' +
           '- Key idea: Break the concept into small steps, understand the rule or definition first, and practice 2–3 examples.\n' +
           '- Tip: Tell me if you want a **step-by-step solution**, **short notes**, or **practice questions** on this topic.'
@@ -1728,7 +1751,7 @@
           try {
             const url =
               'https://generativelanguage.googleapis.com/v1beta/models/' +
-              encodeURIComponent(cfg.geminiModel || 'gemini-2.5-flash') +
+              encodeURIComponent(cfg.geminiModel || 'gemini-3.5-flash') +
               ':generateContent?key=' +
               encodeURIComponent(cfg.geminiApiKey);
 
@@ -2030,21 +2053,46 @@
         const rec = new SpeechRec();
         vcRec = rec;
         rec.lang = micLang;
+        rec.interimResults = true;
         let said = '';
-        rec.onresult = function (ev) { said = ev.results[0][0].transcript.trim(); };
+        rec.onresult = function (ev) {
+          said = Array.from(ev.results).map(function (r) { return r[0].transcript; }).join('').trim();
+          if (run === vcRun) vcStatus(said);
+        };
         rec.onerror = function (ev) {
           if (run === vcRun && ev.error === 'not-allowed') { vcClose(); showNotice('Mic ki permission "Allow" karein.'); }
         };
         rec.onend = function () {
           if (run !== vcRun || !vc) return;
-          if (!said) { vcStatus('Bolne ke liye gola dabayein'); return; }
-          vcStatus('Soch raha hoon...');
+          if (!said) { vcStatus('Tap Speak to talk'); return; }
+          vcStatus('Thinking...');
           questionInput.value = said;
           questionInput.form.requestSubmit();
         };
-        vcStatus('Sun raha hoon... boliye');
-        try { rec.start(); } catch (_e) { vcStatus('Bolne ke liye gola dabayein'); }
+        vcStatus('Listening...');
+        try { rec.start(); } catch (_e) { vcStatus('Tap Speak to talk'); }
       }
+
+      // Naya jawab likhte hue dikhe
+      document.addEventListener('ninja-reply', function () {
+        const box = $('chatContainer');
+        const tools = box && box.lastElementChild && box.lastElementChild.querySelector('[data-tools]');
+        if (!tools) return;
+        const walker = document.createTreeWalker(tools.parentElement, NodeFilter.SHOW_TEXT);
+        const nodes = [];
+        let node;
+        while ((node = walker.nextNode()) && !tools.contains(node)) nodes.push([node, node.nodeValue]);
+        nodes.forEach(function (n) { n[0].nodeValue = ''; });
+        tools.style.visibility = 'hidden';
+        let i = 0;
+        let pos = 0;
+        const timer = setInterval(function () {
+          if (i >= nodes.length) { clearInterval(timer); tools.style.visibility = ''; return; }
+          pos += 3;
+          nodes[i][0].nodeValue = nodes[i][1].slice(0, pos);
+          if (pos >= nodes[i][1].length) { i++; pos = 0; }
+        }, 20);
+      });
 
       document.addEventListener('ninja-reply', function (ev) {
         if (!vc) return;
@@ -2054,7 +2102,7 @@
         if (!window.speechSynthesis) { vcStatus(text); return; }
         // Lambe jawab ko tukdon mein bolein, warna Chrome beech mein ruk jata hai
         const parts = text.match(/[^.!?।\n]{1,180}[.!?।\n]?/g) || [text];
-        vcStatus('Bol raha hoon... (rokne ke liye gola dabayein)');
+        vcStatus('Speaking... tap Speak to interrupt');
         parts.forEach(function (part, i) {
           const u = new SpeechSynthesisUtterance(part);
           u.lang = /[\u0900-\u097F]/.test(part) ? 'hi-IN' : 'en-IN';
@@ -2069,8 +2117,8 @@
           if (!SpeechRec) { showNotice('Voice chat ke liye Chrome mein kholein.'); return; }
           stopMic();
           vc = document.createElement('div');
-          vc.style.cssText = 'position:fixed;inset:0;z-index:55;background:#0b1f1a;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:24px;text-align:center';
-          vc.innerHTML = '<button type="button" aria-label="Bolein" style="width:150px;height:150px;border-radius:50%;border:0;background:radial-gradient(circle,#4ee0b5,#0f7b5f);box-shadow:0 0 60px #29b88d"></button><p style="font-size:16px"></p><button type="button" style="padding:12px 28px;border-radius:99px;border:0;background:#ef4444;color:#fff;font-weight:700">Band karein</button>';
+          vc.style.cssText = 'position:fixed;left:8px;right:8px;bottom:8px;z-index:55;max-width:640px;margin:auto;background:var(--bg);color:var(--ink);border:1px solid var(--border);border-radius:26px;box-shadow:0 -4px 24px rgba(0,0,0,.18);padding:14px';
+          vc.innerHTML = '<p aria-live="polite" style="min-height:44px;max-height:110px;overflow:auto;font-size:15px;margin-bottom:10px"></p><div style="display:flex;align-items:center;justify-content:space-between"><button type="button" style="padding:10px 18px;border-radius:99px;background:#0f7b5f;color:#fff;font-weight:700">🎤 Speak</button><button type="button" aria-label="End voice chat" style="padding:10px 18px;border-radius:99px;background:#111827;color:#fff;font-weight:700">✕ End</button></div>';
           document.body.appendChild(vc);
           const buttons = vc.querySelectorAll('button');
           buttons[0].addEventListener('click', vcListen);
@@ -2185,7 +2233,7 @@
           const nameInput = $('studentNameInput');
           const classSelect = $('studentClassInput');
           if (nameInput) nameInput.value = (appState.profile && appState.profile.name) || '';
-          if (classSelect) classSelect.value = (appState.profile && appState.profile.studentClass) || 'Class 9';
+          if (classSelect) classSelect.value = (appState.profile && appState.profile.studentClass) || 'College / Exam Prep';
           showScreen('profile');
         });
       }
@@ -2328,7 +2376,7 @@
           const nameInput = $('studentNameInput');
           const classSelect = $('studentClassInput');
           if (nameInput) nameInput.value = appState.profile.name || '';
-          if (classSelect) classSelect.value = appState.profile.studentClass || 'Class 9';
+          if (classSelect) classSelect.value = appState.profile.studentClass || 'College / Exam Prep';
           showScreen('profile');
         } else {
           showScreen('app');
